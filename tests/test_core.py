@@ -182,10 +182,10 @@ class TestTelegramNotifier(unittest.TestCase):
         msg = format_post_message(
             summary="票價 < 200 元 & 免預約\n地點在愛河灣\n詳細交通 <請搭捷運>\n活動至 21:00",
             post_url="https://www.facebook.com/bravo.Kaohsiung/posts/1?a=1&b=2",
-            page_name="[KCG臉書]",
+            page_name="[#KCG臉書]",
             published_at="2026-12-01 12:05:00 (UTC+8)",
         )
-        self.assertIn("<b>[KCG臉書]</b>", msg)
+        self.assertIn("<b>[#KCG臉書]</b>", msg)
         self.assertIn("AI:票價 &lt; 200 元 &amp; 免預約\n地點在愛河灣", msg)
         self.assertIn(
             "<blockquote expandable>詳細交通 &lt;請搭捷運&gt;\n活動至 21:00</blockquote>",
@@ -202,6 +202,7 @@ class TestTelegramNotifier(unittest.TestCase):
             summary="第一行\n第二行",
             post_url="https://www.facebook.com/bravo.Kaohsiung/posts/1",
         )
+        self.assertIn("<b>[#KCG臉書]</b>", msg)
         self.assertIn("AI:第一行\n第二行", msg)
         self.assertNotIn("<blockquote expandable>", msg)
 
@@ -356,7 +357,7 @@ class TestMainPipeline(unittest.TestCase):
                 store=store,
                 summarizer=summarizer,
                 notifier=notifier,
-                page_name="[KCG臉書]",
+                page_name="[#KCG臉書]",
             )
             self.assertEqual(count, 1)
             summarizer.summarize.assert_called_once_with("有文字的貼文")

@@ -77,7 +77,7 @@ class AppConfig:
 
         return cls(
             fb_rss_url=os.getenv("FB_RSS_URL", DEFAULT_RSS_URL).strip(),
-            fb_page_name=os.getenv("FB_PAGE_NAME", "[KCG臉書]").strip(),
+            fb_page_name=os.getenv("FB_PAGE_NAME", "[#KCG臉書]").strip(),
             check_interval_seconds=_get_int("CHECK_INTERVAL_SECONDS", 3600),
             seen_posts_file=seen_path,
             seen_posts_max_entries=_get_int("SEEN_POSTS_MAX_ENTRIES", 500),

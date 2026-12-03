@@ -36,7 +36,7 @@ def format_compact_time(published_at: str) -> str:
 def format_post_message(
     summary: str,
     post_url: str,
-    page_name: str = "[KCG臉書]",
+    page_name: str = "[#KCG臉書]",
     published_at: str | None = None,
 ) -> str:
     """Format a Facebook post summary into an HTML-safe Telegram message."""
@@ -51,7 +51,7 @@ def format_post_message(
     visible_text = "\n".join(summary_lines[:2])
     folded_text = "\n".join(summary_lines[2:])
 
-    safe_page = html.escape(page_name.strip() or "[KCG臉書]", quote=False)
+    safe_page = html.escape(page_name.strip() or "[#KCG臉書]", quote=False)
     safe_visible = html.escape(visible_text, quote=False)
     safe_folded = html.escape(folded_text, quote=False) if folded_text else ""
     safe_url = html.escape(clean_url, quote=True)
@@ -128,7 +128,7 @@ class TelegramNotifier:
         self,
         summary: str,
         post_url: str,
-        page_name: str = "[KCG臉書]",
+        page_name: str = "[#KCG臉書]",
         published_at: str | None = None,
         disable_web_page_preview: bool = True,
     ) -> dict[str, Any]:
