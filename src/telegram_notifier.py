@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 TELEGRAM_API_BASE = "https://api.telegram.org"
 TELEGRAM_MAX_MESSAGE_LENGTH = 4096
+DEFAULT_EXCERPT_MAX_CHARS = 100
 _TIMESTAMP_RE = re.compile(
     r"^\d{4}-(\d{2})-(\d{2})\s+(\d{2}:\d{2})(?::\d{2})?(?:\s*\(UTC[+-]\d+\))?$"
 )
@@ -33,63 +34,56 @@ def format_compact_time(published_at: str) -> str:
     return raw
 
 
+def excerpt_text(text: str, max_chars: int = DEFAULT_EXCERPT_MAX_CHARS) -> str:
+    """Normalize lines and take up to the first max_chars characters of text."""
+    if max_chars <= 0:
+        raise ValueError("max_chars must be a positive integer.")
+
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    cleaned = "\n".join(lines)
+    if len(cleaned) <= max_chars:
+        return cleaned
+
+    truncated = cleaned[:max_chars].rstrip()
+    return f"{truncated}…"
+
+
 def format_post_message(
-    summary: str,
+    content: str,
     post_url: str,
     page_name: str = "[#KCG臉書]",
     published_at: str | None = None,
+    excerpt_max_chars: int = DEFAULT_EXCERPT_MAX_CHARS,
 ) -> str:
-    """Format a Facebook post summary into an HTML-safe Telegram message."""
-    clean_summary = summary.strip()
+    """Format a Facebook post excerpt into an HTML-safe Telegram message."""
+    excerpt = excerpt_text(content, max_chars=excerpt_max_chars)
     clean_url = post_url.strip()
-    if not clean_summary:
-        raise ValueError("summary must be non-empty.")
+    if not excerpt:
+        raise ValueError("content must be non-empty.")
     if not clean_url:
         raise ValueError("post_url must be non-empty.")
 
-    summary_lines = [line.strip() for line in clean_summary.splitlines() if line.strip()]
-    visible_text = "\n".join(summary_lines[:2])
-    folded_text = "\n".join(summary_lines[2:])
-
     safe_page = html.escape(page_name.strip() or "[#KCG臉書]", quote=False)
-    safe_visible = html.escape(visible_text, quote=False)
-    safe_folded = html.escape(folded_text, quote=False) if folded_text else ""
+    safe_excerpt = html.escape(excerpt, quote=False)
     safe_url = html.escape(clean_url, quote=True)
 
     lines = [
         f"<b>{safe_page}</b>",
-        "",
-        f"AI:{safe_visible}",
+        f"<blockquote expandable>{safe_excerpt}</blockquote>",
     ]
-    if safe_folded:
-        lines.append(f"<blockquote expandable>{safe_folded}</blockquote>")
-
     if published_at and published_at.strip():
         safe_time = html.escape(format_compact_time(published_at), quote=False)
-        lines.extend(["", f"🕒 {safe_time}"])
-        lines.append(f'🔗 <a href="{safe_url}">查看原貼文</a>')
-    else:
-        lines.extend(["", f'🔗 <a href="{safe_url}">查看原貼文</a>'])
+        lines.append(f"🕒 {safe_time}")
+    lines.append(f'🔗 <a href="{safe_url}">查看原貼文</a>')
 
     message = "\n".join(lines)
 
     if len(message) <= TELEGRAM_MAX_MESSAGE_LENGTH:
         return message
 
-    # Safeguard: truncate folded block first, then visible summary if still over limit.
-    if safe_folded:
-        overhead = len(message) - len(safe_folded)
-        allowed = TELEGRAM_MAX_MESSAGE_LENGTH - overhead - 1
-        if allowed >= 1:
-            return message.replace(safe_folded, f"{safe_folded[:allowed]}…", 1)
-        message = message.replace(f"\n<blockquote expandable>{safe_folded}</blockquote>", "", 1)
-
-    if len(message) <= TELEGRAM_MAX_MESSAGE_LENGTH:
-        return message
-
-    overhead = len(message) - len(safe_visible)
-    allowed_visible = max(1, TELEGRAM_MAX_MESSAGE_LENGTH - overhead - 1)
-    return message.replace(safe_visible, f"{safe_visible[:allowed_visible]}…", 1)
+    overhead = len(message) - len(safe_excerpt)
+    allowed = max(1, TELEGRAM_MAX_MESSAGE_LENGTH - overhead - 1)
+    return message.replace(safe_excerpt, f"{safe_excerpt[:allowed]}…", 1)
 
 
 class TelegramNotifier:
@@ -126,18 +120,20 @@ class TelegramNotifier:
 
     def send_post_notification(
         self,
-        summary: str,
+        content: str,
         post_url: str,
         page_name: str = "[#KCG臉書]",
         published_at: str | None = None,
+        excerpt_max_chars: int = DEFAULT_EXCERPT_MAX_CHARS,
         disable_web_page_preview: bool = True,
     ) -> dict[str, Any]:
-        """Format and send a post summary notification to Telegram."""
+        """Format and send a post excerpt notification to Telegram."""
         message = format_post_message(
-            summary=summary,
+            content=content,
             post_url=post_url,
             page_name=page_name,
             published_at=published_at,
+            excerpt_max_chars=excerpt_max_chars,
         )
         return self.send_message(
             text=message,

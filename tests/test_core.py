@@ -1,4 +1,4 @@
-"""Unit tests for dedup, summarizer, and Telegram notifier modules."""
+"""Unit tests for dedup, RSS fetcher, Telegram notifier, and main pipeline."""
 
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.dedup import SeenPostsStore, normalize_post_key
-from src.summarizer import EMPTY_POST_MESSAGE, GeminiSummarizer, hard_truncate
 
 try:
     import requests
@@ -29,6 +28,7 @@ try:
     from src.telegram_notifier import (
         TelegramNotificationError,
         TelegramNotifier,
+        excerpt_text,
         format_post_message,
     )
 
@@ -87,124 +87,52 @@ class TestDedupStore(unittest.TestCase):
             self.assertTrue(store.is_seen(post_id="post_b"))
 
 
-class TestGeminiSummarizer(unittest.TestCase):
-    def _make_mock_client(self, outputs: list[str | Exception]) -> MagicMock:
-        client = MagicMock()
-        side_effects = []
-        for item in outputs:
-            if isinstance(item, Exception):
-                side_effects.append(item)
-            else:
-                resp = MagicMock()
-                resp.text = item
-                side_effects.append(resp)
-        client.models.generate_content.side_effect = side_effects
-        return client
-
-    def test_empty_post_returns_fallback_without_calling_api(self) -> None:
-        client = self._make_mock_client([])
-        summarizer = GeminiSummarizer(max_chars=120, client=client)
-        result = summarizer.summarize("   \n\t  ")
-        self.assertEqual(result.text, EMPTY_POST_MESSAGE)
-        self.assertTrue(result.used_fallback)
-        self.assertEqual(result.attempts, 0)
-        client.models.generate_content.assert_not_called()
-
-    def test_summary_within_120_chars_succeeds_in_one_attempt(self) -> None:
-        client = self._make_mock_client(
-            ["摘要：高雄冬日遊樂園本週末在愛河灣登場。\n現場設有免費市集與燈光秀。"]
-        )
-        summarizer = GeminiSummarizer(max_chars=120, client=client)
-        result = summarizer.summarize("高雄冬日遊樂園完整貼文內容...")
-        self.assertEqual(
-            result.text,
-            "高雄冬日遊樂園本週末在愛河灣登場。\n現場設有免費市集與燈光秀。",
-        )
-        self.assertLessEqual(result.char_count, 120)
-        self.assertEqual(result.attempts, 1)
-        self.assertFalse(result.was_truncated)
-        self.assertFalse(result.used_fallback)
-
-    def test_summary_strips_ai_prefix_and_preserves_multiline(self) -> None:
-        client = self._make_mock_client(
-            ["AI:第一行重點。\n第二行重點。\n第三行細節。"]
-        )
-        summarizer = GeminiSummarizer(max_chars=120, client=client)
-        result = summarizer.summarize("貼文原文...")
-        self.assertEqual(result.text, "第一行重點。\n第二行重點。\n第三行細節。")
-
-    def test_overlong_summary_triggers_condense_retry(self) -> None:
-        too_long = "高" * 135
-        concise = "高雄愛河灣本週末舉辦音樂市集與夜間燈光秀，免費入場。"
-        client = self._make_mock_client([too_long, concise])
-        summarizer = GeminiSummarizer(max_chars=120, retry_delay_seconds=0, client=client)
-
-        result = summarizer.summarize("很長的活動貼文")
-        self.assertEqual(result.text, concise)
-        self.assertEqual(result.attempts, 2)
-        self.assertFalse(result.was_truncated)
-        self.assertLessEqual(len(result.text), 120)
-
-    def test_still_overlong_after_retry_uses_hard_truncate(self) -> None:
-        too_long = "高雄活動資訊非常豐富。" * 15
-        client = self._make_mock_client([too_long, too_long])
-        summarizer = GeminiSummarizer(max_chars=120, retry_delay_seconds=0, client=client)
-
-        result = summarizer.summarize("很長的貼文")
-        self.assertLessEqual(len(result.text), 120)
-        self.assertTrue(result.text.endswith("…"))
-        self.assertTrue(result.was_truncated)
-        self.assertFalse(result.used_fallback)
-
-    def test_api_error_falls_back_to_original_post_truncated(self) -> None:
-        client = self._make_mock_client([RuntimeError("429"), RuntimeError("503")])
-        summarizer = GeminiSummarizer(
-            max_chars=120,
-            api_retries=2,
-            retry_delay_seconds=0,
-            client=client,
-        )
-        original = "高雄觀光局最新公告：" + ("詳細活動內容請見官網。" * 15)
-        result = summarizer.summarize(original)
-        self.assertTrue(result.used_fallback)
-        self.assertTrue(result.was_truncated)
-        self.assertLessEqual(len(result.text), 120)
-
-    def test_hard_truncate_exact_limit(self) -> None:
-        truncated = hard_truncate("這是一段測試文字，用來驗證截斷邏輯是否正確運作。", 12)
-        self.assertLessEqual(len(truncated), 12)
-        self.assertTrue(truncated.endswith("…"))
-
-
 @unittest.skipUnless(HAS_REQUESTS, "requests is not installed in the current environment")
 class TestTelegramNotifier(unittest.TestCase):
-    def test_format_post_message_escapes_html_and_folds_extra_lines(self) -> None:
+    def test_excerpt_text_truncates_over_100_chars_and_normalizes_blank_lines(self) -> None:
+        long_text = "高" * 60 + "\n\n   \n" + "雄" * 60
+        excerpt = excerpt_text(long_text, max_chars=100)
+        self.assertTrue(excerpt.endswith("…"))
+        self.assertEqual(excerpt, ("高" * 60 + "\n" + "雄" * 39) + "…")
+
+        short_text = "第一行\n\n第二行"
+        self.assertEqual(excerpt_text(short_text, max_chars=100), "第一行\n第二行")
+
+    def test_format_post_message_escapes_html_and_folds_excerpt(self) -> None:
         msg = format_post_message(
-            summary="票價 < 200 元 & 免預約\n地點在愛河灣\n詳細交通 <請搭捷運>\n活動至 21:00",
+            content="票價 < 200 元 & 免預約\n地點在愛河灣\n詳細交通 <請搭捷運>\n活動至 21:00",
             post_url="https://www.facebook.com/bravo.Kaohsiung/posts/1?a=1&b=2",
             page_name="[#KCG臉書]",
             published_at="2026-12-01 12:05:00 (UTC+8)",
         )
-        self.assertIn("<b>[#KCG臉書]</b>", msg)
-        self.assertIn("AI:票價 &lt; 200 元 &amp; 免預約\n地點在愛河灣", msg)
-        self.assertIn(
-            "<blockquote expandable>詳細交通 &lt;請搭捷運&gt;\n活動至 21:00</blockquote>",
-            msg,
+        expected = "\n".join(
+            [
+                "<b>[#KCG臉書]</b>",
+                "<blockquote expandable>票價 &lt; 200 元 &amp; 免預約\n地點在愛河灣\n詳細交通 &lt;請搭捷運&gt;\n活動至 21:00</blockquote>",
+                "🕒 12/01 12:05",
+                '🔗 <a href="https://www.facebook.com/bravo.Kaohsiung/posts/1?a=1&amp;b=2">查看原貼文</a>',
+            ]
         )
-        self.assertIn("🕒 12/01 12:05", msg)
-        self.assertIn(
-            '🔗 <a href="https://www.facebook.com/bravo.Kaohsiung/posts/1?a=1&amp;b=2">查看原貼文</a>',
-            msg,
-        )
+        self.assertEqual(msg, expected)
 
-    def test_format_post_message_two_lines_has_no_expandable_block(self) -> None:
+    def test_format_post_message_truncates_to_first_100_chars_without_ai_prefix(self) -> None:
+        content = "高雄市政府公告：" + ("字" * 120)
         msg = format_post_message(
-            summary="第一行\n第二行",
+            content=content,
             post_url="https://www.facebook.com/bravo.Kaohsiung/posts/1",
         )
-        self.assertIn("<b>[#KCG臉書]</b>", msg)
-        self.assertIn("AI:第一行\n第二行", msg)
-        self.assertNotIn("<blockquote expandable>", msg)
+        expected_excerpt = excerpt_text(content, max_chars=100)
+        self.assertEqual(
+            msg,
+            "\n".join(
+                [
+                    "<b>[#KCG臉書]</b>",
+                    f"<blockquote expandable>{expected_excerpt}</blockquote>",
+                    '🔗 <a href="https://www.facebook.com/bravo.Kaohsiung/posts/1">查看原貼文</a>',
+                ]
+            ),
+        )
+        self.assertNotIn("AI:", msg)
 
     def test_send_post_notification_retries_on_429_and_disables_preview(self) -> None:
         session = MagicMock(spec=requests.Session)
@@ -226,7 +154,7 @@ class TestTelegramNotifier(unittest.TestCase):
             session=session,
         )
         resp = notifier.send_post_notification(
-            summary="高雄週末市集登場",
+            content="高雄週末市集登場",
             post_url="https://www.facebook.com/bravo.Kaohsiung/posts/1",
         )
         self.assertTrue(resp["ok"])
@@ -310,11 +238,6 @@ class TestMainPipeline(unittest.TestCase):
                 FacebookPost(post_id="p1", url="https://fb.com/1", text="第一則貼文"),
                 FacebookPost(post_id="p2", url="https://fb.com/2", text="第二則貼文"),
             ]
-            summarizer = MagicMock()
-            summarizer.summarize.side_effect = [
-                MagicMock(text="摘要一", char_count=3, was_truncated=False, used_fallback=False),
-                MagicMock(text="摘要二", char_count=3, was_truncated=False, used_fallback=False),
-            ]
             notifier = MagicMock()
             notifier.send_post_notification.side_effect = [
                 {"ok": True},
@@ -325,9 +248,8 @@ class TestMainPipeline(unittest.TestCase):
                 run_once(
                     fetcher=fetcher,
                     store=store,
-                    summarizer=summarizer,
                     notifier=notifier,
-                    page_name="bravo.Kaohsiung",
+                    page_name="[#KCG臉書]",
                 )
 
             reloaded = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
@@ -342,26 +264,25 @@ class TestMainPipeline(unittest.TestCase):
                 FacebookPost(post_id="empty_1", url="https://fb.com/empty", text="   \n "),
                 FacebookPost(post_id="valid_1", url="https://fb.com/valid", text="有文字的貼文"),
             ]
-            summarizer = MagicMock()
-            summarizer.summarize.return_value = MagicMock(
-                text="摘要第一行\n摘要第二行\n摘要第三行",
-                char_count=17,
-                was_truncated=False,
-                used_fallback=False,
-            )
             notifier = MagicMock()
             notifier.send_post_notification.return_value = {"ok": True}
 
             count = run_once(
                 fetcher=fetcher,
                 store=store,
-                summarizer=summarizer,
                 notifier=notifier,
                 page_name="[#KCG臉書]",
+                excerpt_max_chars=100,
             )
             self.assertEqual(count, 1)
-            summarizer.summarize.assert_called_once_with("有文字的貼文")
-            notifier.send_post_notification.assert_called_once()
+            notifier.send_post_notification.assert_called_once_with(
+                content="有文字的貼文",
+                post_url="https://fb.com/valid",
+                page_name="[#KCG臉書]",
+                published_at=None,
+                excerpt_max_chars=100,
+                disable_web_page_preview=True,
+            )
             reloaded = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
             self.assertTrue(reloaded.is_seen(post_id="empty_1"))
             self.assertTrue(reloaded.is_seen(post_id="valid_1"))

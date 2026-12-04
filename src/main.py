@@ -14,10 +14,11 @@ from dotenv import load_dotenv
 
 from src.dedup import SeenPostsStore
 from src.fb_fetcher import DEFAULT_RSS_URL, FacebookFetchError, FacebookRssFetcher
-from src.summarizer import GeminiSummarizer
 from src.telegram_notifier import (
+    DEFAULT_EXCERPT_MAX_CHARS,
     TelegramNotificationError,
     TelegramNotifier,
+    excerpt_text,
     format_post_message,
 )
 
@@ -34,9 +35,7 @@ class AppConfig:
     check_interval_seconds: int
     seen_posts_file: Path
     seen_posts_max_entries: int
-    gemini_api_key: str
-    gemini_model: str
-    summary_max_chars: int
+    excerpt_max_chars: int
     telegram_bot_token: str
     telegram_chat_id: str
     request_timeout_seconds: float
@@ -53,7 +52,6 @@ class AppConfig:
             raw = os.getenv(name, "").strip()
             return float(raw) if raw else default
 
-        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
         tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
         tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
@@ -61,7 +59,6 @@ class AppConfig:
             missing = [
                 k
                 for k, v in (
-                    ("GEMINI_API_KEY", gemini_key),
                     ("TELEGRAM_BOT_TOKEN", tg_token),
                     ("TELEGRAM_CHAT_ID", tg_chat_id),
                 )
@@ -74,6 +71,9 @@ class AppConfig:
 
         seen_raw = Path(os.getenv("SEEN_POSTS_FILE", "seen_posts.json").strip())
         seen_path = seen_raw if seen_raw.is_absolute() else PROJECT_ROOT / seen_raw
+        excerpt_max_chars = _get_int("EXCERPT_MAX_CHARS", DEFAULT_EXCERPT_MAX_CHARS)
+        if excerpt_max_chars <= 0:
+            raise ValueError("EXCERPT_MAX_CHARS must be a positive integer.")
 
         return cls(
             fb_rss_url=os.getenv("FB_RSS_URL", DEFAULT_RSS_URL).strip(),
@@ -81,9 +81,7 @@ class AppConfig:
             check_interval_seconds=_get_int("CHECK_INTERVAL_SECONDS", 3600),
             seen_posts_file=seen_path,
             seen_posts_max_entries=_get_int("SEEN_POSTS_MAX_ENTRIES", 500),
-            gemini_api_key=gemini_key,
-            gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
-            summary_max_chars=_get_int("SUMMARY_MAX_CHARS", 120),
+            excerpt_max_chars=excerpt_max_chars,
             telegram_bot_token=tg_token,
             telegram_chat_id=tg_chat_id,
             request_timeout_seconds=_get_float("REQUEST_TIMEOUT_SECONDS", 15.0),
@@ -93,12 +91,12 @@ class AppConfig:
 def run_once(
     fetcher: FacebookRssFetcher,
     store: SeenPostsStore,
-    summarizer: GeminiSummarizer | None,
     notifier: TelegramNotifier | None,
     page_name: str,
+    excerpt_max_chars: int = DEFAULT_EXCERPT_MAX_CHARS,
     dry_run: bool = False,
 ) -> int:
-    """Fetch latest posts, summarize unseen ones, and send Telegram notifications."""
+    """Fetch latest posts, excerpt unseen ones, and send Telegram notifications."""
     posts = fetcher.fetch_latest_posts()
     unseen_posts = store.filter_unseen(posts, lambda p: (p.post_id, p.url))
 
@@ -121,38 +119,29 @@ def run_once(
                 store.save()
             continue
 
-        if summarizer is not None:
-            summary_result = summarizer.summarize(post.text)
-            summary_text = summary_result.text
-            logger.info(
-                "Summarized post %s (%d chars, truncated=%s, fallback=%s)",
-                post.post_id,
-                summary_result.char_count,
-                summary_result.was_truncated,
-                summary_result.used_fallback,
-            )
-        else:
-            summary_text = post.text
+        excerpt = excerpt_text(post.text, max_chars=excerpt_max_chars)
 
         if dry_run or notifier is None:
             preview = format_post_message(
-                summary=summary_text,
+                content=post.text,
                 post_url=post.url,
                 page_name=page_name,
                 published_at=post.published_at,
+                excerpt_max_chars=excerpt_max_chars,
             )
             print(f"[DRY-RUN] post_id={post.post_id} | published_at={post.published_at}")
             print(f"  url: {post.url}")
-            print(f"  summary ({len(summary_text)} chars):\n{summary_text}")
+            print(f"  excerpt ({len(excerpt)} chars):\n{excerpt}")
             print(f"  telegram_preview:\n{preview}")
             notified_count += 1
             continue
 
         notifier.send_post_notification(
-            summary=summary_text,
+            content=post.text,
             post_url=post.url,
             page_name=page_name,
             published_at=post.published_at,
+            excerpt_max_chars=excerpt_max_chars,
             disable_web_page_preview=True,
         )
         store.mark_seen(
@@ -169,7 +158,7 @@ def run_once(
 
 def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Track Facebook page posts, summarize with Gemini, and notify via Telegram."
+        description="Track Facebook page posts and notify via Telegram with content excerpts."
     )
     parser.add_argument(
         "--once",
@@ -179,12 +168,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Fetch and summarize without sending Telegram messages or updating seen_posts.json.",
+        help="Fetch and preview excerpts without sending Telegram messages or updating seen_posts.json.",
     )
     parser.add_argument(
         "--fetch-only",
         action="store_true",
-        help="Only test fetching Facebook posts (no Gemini/Telegram credentials required).",
+        help="Only test fetching Facebook posts (no Telegram credentials required).",
     )
     parser.add_argument(
         "--interval",
@@ -245,15 +234,6 @@ def main() -> int:
         file_path=config.seen_posts_file,
         max_entries=config.seen_posts_max_entries,
     )
-    summarizer = (
-        GeminiSummarizer(
-            api_key=config.gemini_api_key,
-            model=config.gemini_model,
-            max_chars=config.summary_max_chars,
-        )
-        if config.gemini_api_key
-        else None
-    )
     notifier = (
         None
         if args.dry_run
@@ -268,9 +248,9 @@ def main() -> int:
         run_once(
             fetcher=fetcher,
             store=store,
-            summarizer=summarizer,
             notifier=notifier,
             page_name=config.fb_page_name,
+            excerpt_max_chars=config.excerpt_max_chars,
             dry_run=args.dry_run,
         )
         return 0
@@ -285,9 +265,9 @@ def main() -> int:
             run_once(
                 fetcher=fetcher,
                 store=store,
-                summarizer=summarizer,
                 notifier=notifier,
                 page_name=config.fb_page_name,
+                excerpt_max_chars=config.excerpt_max_chars,
                 dry_run=False,
             )
         except (FacebookFetchError, TelegramNotificationError) as exc:
