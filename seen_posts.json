@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "seen": {
+    "270236643037973_1547731360608359": {
+      "seen_at": "2026-12-07T02:54:25.959167+00:00",
+      "url": "https://www.facebook.com/399702778744562/posts/1547731360608359",
+      "published_at": "2026-12-03 19:55:02 (UTC+8)",
+      "feed": "[#KCG臉書]",
+      "skipped": "too_old"
+    },
+    "270236643037973_1548267323888096": {
+      "seen_at": "2026-12-07T02:54:25.960293+00:00",
+      "url": "https://www.facebook.com/399702778744562/posts/1548267323888096",
+      "published_at": "2026-12-04 08:00:03 (UTC+8)",
+      "feed": "[#KCG臉書]",
+      "skipped": "too_old"
+    },
+    "270236643037973_1548320837216078": {
+      "seen_at": "2026-12-07T02:54:25.961041+00:00",
+      "url": "https://www.facebook.com/399702778744562/posts/1548320837216078",
+      "published_at": "2026-12-04 09:23:22 (UTC+8)",
+      "feed": "[#KCG臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1597159432456586": {
+      "seen_at": "2026-12-07T02:54:26.205489+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1597159432456586",
+      "published_at": "2026-10-15 08:00:04 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1597244402448089": {
+      "seen_at": "2026-12-07T02:54:26.206597+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1597244402448089",
+      "published_at": "2026-10-15 10:10:01 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1598500668989129": {
+      "seen_at": "2026-12-07T02:54:26.207475+00:00",
+      "url": "https://www.facebook.com/reel/1783565585910781/",
+      "published_at": "2026-10-16 16:47:37 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1601321918707004": {
+      "seen_at": "2026-12-07T02:54:26.208326+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1601321918707004",
+      "published_at": "2026-10-19 09:00:12 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1601533082019221": {
+      "seen_at": "2026-12-07T02:54:26.209129+00:00",
+      "url": "https://www.facebook.com/reel/1761847445087502/",
+      "published_at": "2026-10-19 14:09:19 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1602496458589550": {
+      "seen_at": "2026-12-07T02:54:26.210029+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1602496458589550",
+      "published_at": "2026-10-20 12:00:05 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1602506671921862": {
+      "seen_at": "2026-12-07T02:54:26.210862+00:00",
+      "url": "https://www.facebook.com/reel/1796729914593311/",
+      "published_at": "2026-10-20 12:16:39 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1604749695030893": {
+      "seen_at": "2026-12-07T02:54:26.211638+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1604749695030893",
+      "published_at": "2026-10-22 18:35:57 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1604756118363584": {
+      "seen_at": "2026-12-07T02:54:26.212465+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1604756118363584",
+      "published_at": "2026-10-22 18:44:44 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1604801895025673": {
+      "seen_at": "2026-12-07T02:54:26.213298+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1604801895025673",
+      "published_at": "2026-10-22 19:49:20 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1604803951692134": {
+      "seen_at": "2026-12-07T02:54:26.214113+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1604803951692134",
+      "published_at": "2026-10-22 19:51:49 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1605847808254415": {
+      "seen_at": "2026-12-07T02:54:26.214941+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1605847808254415",
+      "published_at": "2026-10-23 20:00:14 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1612081304297732": {
+      "seen_at": "2026-12-07T02:54:26.215765+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1612081304297732",
+      "published_at": "2026-10-29 18:21:16 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1612747474231115": {
+      "seen_at": "2026-12-07T02:54:26.216560+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1612747474231115",
+      "published_at": "2026-10-30 09:08:47 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1625540326285163": {
+      "seen_at": "2026-12-07T02:54:26.217499+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1625540326285163",
+      "published_at": "2026-11-10 14:47:27 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1628904775948718": {
+      "seen_at": "2026-12-07T02:54:26.218391+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1628904775948718",
+      "published_at": "2026-11-15 08:00:02 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1634918405347355": {
+      "seen_at": "2026-12-07T02:54:26.219269+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1634918405347355",
+      "published_at": "2026-11-18 15:59:18 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1642721884567007": {
+      "seen_at": "2026-12-07T02:54:26.220186+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1642721884567007",
+      "published_at": "2026-11-25 14:06:12 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1643729024466293": {
+      "seen_at": "2026-12-07T02:54:26.221121+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1643729024466293",
+      "published_at": "2026-11-26 10:27:27 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "308965695879517_1649812850524577": {
+      "seen_at": "2026-12-07T02:54:26.222040+00:00",
+      "url": "https://www.facebook.com/416204510552090/posts/1649812850524577",
+      "published_at": "2026-12-01 18:00:05 (UTC+8)",
+      "feed": "[#訓就中心臉書]",
+      "skipped": "too_old"
+    },
+    "353220088958_1545822717591686": {
+      "seen_at": "2026-12-07T02:54:26.344998+00:00",
+      "url": "https://www.facebook.com/624467406393893/posts/1545822717591686",
+      "published_at": "2026-11-20 23:00:27 (UTC+8)",
+      "feed": "[#勞博館臉書]",
+      "skipped": "too_old"
+    },
+    "353220088958_1546439407530017": {
+      "seen_at": "2026-12-07T02:54:26.346034+00:00",
+      "url": "https://www.facebook.com/624467406393893/posts/1546439407530017",
+      "published_at": "2026-11-21 12:58:45 (UTC+8)",
+      "feed": "[#勞博館臉書]",
+      "skipped": "too_old"
+    },
+    "353220088958_1552892860218005": {
+      "seen_at": "2026-12-07T02:54:26.346843+00:00",
+      "url": "https://www.facebook.com/624467406393893/posts/1552892860218005",
+      "published_at": "2026-11-27 10:56:37 (UTC+8)",
+      "feed": "[#勞博館臉書]",
+      "skipped": "too_old"
+    },
+    "411125888917604_1596952565934549": {
+      "seen_at": "2026-12-07T02:54:26.469704+00:00",
+      "url": "https://www.facebook.com/291707213125764/posts/1596952565934549",
+      "published_at": "2026-12-01 18:02:49 (UTC+8)",
+      "feed": "[#勞工局臉書]",
+      "skipped": "too_old"
+    },
+    "411125888917604_1597932012503271": {
+      "seen_at": "2026-12-07T02:54:26.470725+00:00",
+      "url": "https://www.facebook.com/291707213125764/posts/1597932012503271",
+      "published_at": "2026-12-02 13:48:08 (UTC+8)",
+      "feed": "[#勞工局臉書]",
+      "skipped": "too_old"
+    },
+    "411125888917604_1598243832472089": {
+      "seen_at": "2026-12-07T02:54:26.471558+00:00",
+      "url": "https://www.facebook.com/291707213125764/posts/1598243832472089",
+      "published_at": "2026-12-02 20:00:02 (UTC+8)",
+      "feed": "[#勞工局臉書]",
+      "skipped": "too_old"
+    },
+    "a0de56b1cace36db821063841ad3c01c": {
+      "seen_at": "2026-12-07T02:54:26.593745+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=27453625E986D2F7",
+      "published_at": "2026-05-21 17:32:53 (UTC+8)",
+      "feed": "[#博訓中心首頁]",
+      "skipped": "too_old"
+    },
+    "6ab6df30bd6d89c56683e452127ef8d5": {
+      "seen_at": "2026-12-07T02:54:26.594902+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=EFF2AFCE6DA5A163",
+      "published_at": "2026-11-03 11:47:38 (UTC+8)",
+      "feed": "[#博訓中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=81BD3C828BCAF1C6": {
+      "seen_at": "2026-12-07T02:54:26.595866+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=81BD3C828BCAF1C6",
+      "published_at": "2026-12-01 15:32:29 (UTC+8)",
+      "feed": "[#博訓中心首頁]",
+      "skipped": "too_old"
+    },
+    "13f7459bee0fa3da9d3a1f2fe163211b": {
+      "seen_at": "2026-12-07T02:54:26.718242+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=624ED7601448BBDA",
+      "published_at": "2026-11-19 16:57:10 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "15d243c3e9a477c78b36abfb9540e762": {
+      "seen_at": "2026-12-07T02:54:26.719207+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4F640855A2790505",
+      "published_at": "2026-12-01 17:22:25 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "25c2f85f50d846b6a77e11cd9f6b202f": {
+      "seen_at": "2026-12-07T02:54:26.720050+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=EB6F7948BBC8EC45",
+      "published_at": "2026-12-02 17:37:32 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "75b23d7f5c423783478f3f6f97ece5bb": {
+      "seen_at": "2026-12-07T02:54:26.720847+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=E333AFCE2E0C80F2",
+      "published_at": "2026-12-03 09:17:34 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "c4f6194807d67e874c25e89ab8bd10fe": {
+      "seen_at": "2026-12-07T02:54:27.297113+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=40A97BA93578457E",
+      "published_at": "2026-12-07 09:22:04 (UTC+8)",
+      "feed": "[#勞工局首頁]"
+    },
+    "acef75cbb4f9d2d3c8d2fc6f3e8ca7ce": {
+      "seen_at": "2026-12-07T02:54:27.420063+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=1C454A9E5CAECA6E",
+      "published_at": "2026-11-23 15:26:32 (UTC+8)",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "e407ded3acb7c798fb35139ca371211e": {
+      "seen_at": "2026-12-07T02:54:27.431250+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=205B30AB5A140FC4",
+      "published_at": "2026-11-26 09:56:19 (UTC+8)",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "713889603923d17ee83490df31f8e8a2": {
+      "seen_at": "2026-12-07T02:54:27.432066+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=D7D9D8338A5892E6",
+      "published_at": "2026-12-02 08:11:05 (UTC+8)",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "fb55ca2d9599b454c3513a7e127e7c22": {
+      "seen_at": "2026-12-07T02:54:27.554465+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=8F1C3E21F73FCEBE",
+      "published_at": "2026-04-29 09:25:26 (UTC+8)",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "2e5155f9f78ac20386e889112d9fbbf8": {
+      "seen_at": "2026-12-07T02:54:27.555616+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=4285C662543FBB52",
+      "published_at": "2026-08-06 13:10:36 (UTC+8)",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "96ce8e3f8117c7f145a9931d3651f5be": {
+      "seen_at": "2026-12-07T02:54:27.556552+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=FD1313A92B633034",
+      "published_at": "2026-12-03 08:45:32 (UTC+8)",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "02df284fe48cdb98eb8d39c01cf4009b": {
+      "seen_at": "2026-12-07T02:54:27.678643+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/216863/post",
+      "published_at": "2026-11-24 19:13:20 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "8e696d5792df06002cdd81581532f359": {
+      "seen_at": "2026-12-07T02:54:27.679684+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/218040/post",
+      "published_at": "2026-11-30 16:03:20 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "c62b04a62f8c93eba96699c15912b0dc": {
+      "seen_at": "2026-12-07T02:54:28.368452+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101431/post",
+      "published_at": "2026-12-01 10:02:23 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "70232262ee6ae30436ee8e0569bc179b": {
+      "seen_at": "2026-12-07T02:54:28.369660+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101437/post",
+      "published_at": "2026-12-01 17:12:13 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "17d6e72230c0850c2f1b2ba1b823f929": {
+      "seen_at": "2026-12-07T02:54:28.697901+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102456/post",
+      "published_at": "2026-12-07 09:35:39 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
+    }
+  }
+}
