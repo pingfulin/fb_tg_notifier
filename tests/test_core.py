@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -24,7 +24,13 @@ try:
         html_to_plain_text,
         parse_posts_from_rss,
     )
-    from src.main import run_once
+    from src.main import (
+        FeedSource,
+        is_post_expired,
+        load_feeds_from_file,
+        run_feeds_once,
+        run_once,
+    )
     from src.telegram_notifier import (
         TelegramNotificationError,
         TelegramNotifier,
@@ -286,6 +292,179 @@ class TestMainPipeline(unittest.TestCase):
             reloaded = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
             self.assertTrue(reloaded.is_seen(post_id="empty_1"))
             self.assertTrue(reloaded.is_seen(post_id="valid_1"))
+
+    def test_load_feeds_from_file_validates_and_parses(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            feeds_path = Path(tmpdir) / "feeds.json"
+            feeds_path.write_text(
+                json.dumps(
+                    [
+                        {"name": "[#A]", "rss_url": "https://example.com/a.rss"},
+                        {
+                            "name": "[#B]",
+                            "rss_url": "https://example.com/b.rss",
+                            "enabled": False,
+                            "chat_id": "12345",
+                        },
+                    ],
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            feeds = load_feeds_from_file(feeds_path)
+            self.assertEqual(
+                feeds,
+                [
+                    FeedSource(name="[#A]", rss_url="https://example.com/a.rss", enabled=True, chat_id=None),
+                    FeedSource(name="[#B]", rss_url="https://example.com/b.rss", enabled=False, chat_id="12345"),
+                ],
+            )
+
+            bad_path = Path(tmpdir) / "bad_feeds.json"
+            bad_path.write_text(json.dumps([{"name": "[#OnlyName]"}]), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_feeds_from_file(bad_path)
+
+    def test_run_feeds_once_isolates_failures_skips_disabled_and_routes_chat_id(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            store = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            default_notifier = MagicMock()
+            default_notifier.chat_id = "default_chat"
+            custom_notifier = MagicMock()
+            custom_notifier.chat_id = "custom_chat"
+
+            feeds = [
+                FeedSource(name="[#Fail]", rss_url="https://example.com/fail.rss"),
+                FeedSource(name="[#Disabled]", rss_url="https://example.com/off.rss", enabled=False),
+                FeedSource(name="[#Default]", rss_url="https://example.com/ok1.rss"),
+                FeedSource(name="[#Custom]", rss_url="https://example.com/ok2.rss", chat_id="custom_chat"),
+            ]
+
+            def fake_fetch(self_fetcher: FacebookRssFetcher) -> list[FacebookPost]:
+                if self_fetcher.rss_url.endswith("fail.rss"):
+                    raise FacebookFetchError("HTTP 502")
+                if self_fetcher.rss_url.endswith("ok1.rss"):
+                    return [FacebookPost(post_id="p1", url="https://example.com/1", text="公告一")]
+                if self_fetcher.rss_url.endswith("ok2.rss"):
+                    return [FacebookPost(post_id="p2", url="https://example.com/2", text="公告二")]
+                raise AssertionError(f"Disabled feed should not be fetched: {self_fetcher.rss_url}")
+
+            with patch.object(FacebookRssFetcher, "fetch_latest_posts", fake_fetch):
+                notified, failures = run_feeds_once(
+                    feeds=feeds,
+                    store=store,
+                    notifier=default_notifier,
+                    notifier_factory=lambda cid: custom_notifier if cid == "custom_chat" else default_notifier,
+                )
+
+            self.assertEqual(notified, 2)
+            self.assertEqual(failures, 1)
+            default_notifier.send_post_notification.assert_called_once()
+            self.assertEqual(default_notifier.send_post_notification.call_args.kwargs["page_name"], "[#Default]")
+            custom_notifier.send_post_notification.assert_called_once()
+            self.assertEqual(custom_notifier.send_post_notification.call_args.kwargs["page_name"], "[#Custom]")
+
+            reloaded = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            self.assertTrue(reloaded.is_seen(post_id="p1"))
+            self.assertTrue(reloaded.is_seen(post_id="p2"))
+
+    def test_run_feeds_once_seed_only_records_without_notifying(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            store = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            notifier = MagicMock()
+            notifier.chat_id = "default_chat"
+            feeds = [FeedSource(name="[#Feed1]", rss_url="https://example.com/1.rss")]
+
+            with patch.object(
+                FacebookRssFetcher,
+                "fetch_latest_posts",
+                return_value=[
+                    FacebookPost(post_id="seed_1", url="https://example.com/s1", text="舊貼文"),
+                    FacebookPost(post_id="seed_2", url="https://example.com/s2", text=""),
+                ],
+            ):
+                seeded, failures = run_feeds_once(
+                    feeds=feeds,
+                    store=store,
+                    notifier=notifier,
+                    seed_only=True,
+                )
+
+            self.assertEqual(seeded, 2)
+            self.assertEqual(failures, 0)
+            notifier.send_post_notification.assert_not_called()
+            reloaded = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            self.assertTrue(reloaded.is_seen(post_id="seed_1"))
+            self.assertTrue(reloaded.is_seen(post_id="seed_2"))
+
+    def test_is_post_expired_checks_three_day_threshold(self) -> None:
+        now_ts = 1_800_000_000
+        three_days = 3 * 86400
+        self.assertFalse(is_post_expired(None, 3.0, now_ts=now_ts))
+        self.assertFalse(is_post_expired(now_ts - three_days, 0.0, now_ts=now_ts))
+        self.assertFalse(is_post_expired(now_ts - (three_days - 1), 3.0, now_ts=now_ts))
+        self.assertTrue(is_post_expired(now_ts - three_days, 3.0, now_ts=now_ts))
+        self.assertTrue(is_post_expired(now_ts - (three_days + 3600), 3.0, now_ts=now_ts))
+
+    def test_run_once_skips_posts_three_days_or_older(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            store = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            now_ts = 1_800_000_000
+            three_days = 3 * 86400
+            fetcher = MagicMock()
+            fetcher.fetch_latest_posts.return_value = [
+                FacebookPost(
+                    post_id="old_exact",
+                    url="https://fb.com/old_exact",
+                    text="剛好滿三天的貼文",
+                    creation_time=now_ts - three_days,
+                    published_at="2027-01-12 00:00:00 (UTC+8)",
+                ),
+                FacebookPost(
+                    post_id="old_very",
+                    url="https://fb.com/old_very",
+                    text="五天前的貼文",
+                    creation_time=now_ts - 5 * 86400,
+                    published_at="2027-01-10 00:00:00 (UTC+8)",
+                ),
+                FacebookPost(
+                    post_id="fresh_1",
+                    url="https://fb.com/fresh",
+                    text="一天前的貼文",
+                    creation_time=now_ts - 86400,
+                    published_at="2027-01-14 00:00:00 (UTC+8)",
+                ),
+                FacebookPost(
+                    post_id="no_time",
+                    url="https://fb.com/no_time",
+                    text="沒有時間欄位的貼文",
+                    creation_time=None,
+                    published_at=None,
+                ),
+            ]
+            notifier = MagicMock()
+            notifier.send_post_notification.return_value = {"ok": True}
+
+            count = run_once(
+                fetcher=fetcher,
+                store=store,
+                notifier=notifier,
+                page_name="[#KCG臉書]",
+                max_post_age_days=3.0,
+                now_ts=now_ts,
+            )
+            self.assertEqual(count, 2)
+            sent_urls = [
+                call.kwargs["post_url"]
+                for call in notifier.send_post_notification.call_args_list
+            ]
+            self.assertEqual(sent_urls, ["https://fb.com/fresh", "https://fb.com/no_time"])
+
+            reloaded = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            self.assertTrue(reloaded.is_seen(post_id="old_exact"))
+            self.assertTrue(reloaded.is_seen(post_id="old_very"))
+            self.assertTrue(reloaded.is_seen(post_id="fresh_1"))
+            self.assertTrue(reloaded.is_seen(post_id="no_time"))
 
 
 if __name__ == "__main__":

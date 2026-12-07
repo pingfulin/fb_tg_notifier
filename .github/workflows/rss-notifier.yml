@@ -1,0 +1,117 @@
+name: RSS Telegram Notifier
+
+on:
+  schedule:
+    # Run once at minute 0 of every hour (UTC).
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        required: true
+        default: "once"
+        type: choice
+        options:
+          - once
+          - dry-run
+          - init-seen
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rss-notifier-state
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Restore seen_posts.json from state branch
+        run: |
+          if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
+            git fetch --depth=1 origin state:refs/remotes/origin/state
+            if git cat-file -e origin/state:seen_posts.json 2>/dev/null; then
+              git show origin/state:seen_posts.json > seen_posts.json
+              echo "Restored seen_posts.json from origin/state."
+            else
+              echo "origin/state exists without seen_posts.json; starting fresh."
+            fi
+          else
+            echo "No origin/state branch yet; starting fresh."
+          fi
+
+      - name: Run RSS notifier
+        id: notifier
+        env:
+          FEEDS_FILE: feeds.json
+          SEEN_POSTS_FILE: seen_posts.json
+          SEEN_POSTS_MAX_ENTRIES: "1000"
+          EXCERPT_MAX_CHARS: "100"
+          MAX_POST_AGE_DAYS: "3"
+          REQUEST_TIMEOUT_SECONDS: "15"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MODE="${{ inputs.mode || 'once' }}"
+          case "$MODE" in
+            once)
+              python -m src.main --once
+              ;;
+            dry-run)
+              python -m src.main --dry-run
+              ;;
+            init-seen)
+              python -m src.main --init-seen
+              ;;
+            *)
+              echo "Unsupported mode: $MODE"
+              exit 1
+              ;;
+          esac
+
+      - name: Persist seen_posts.json to state branch
+        if: ${{ !cancelled() && steps.notifier.conclusion != 'skipped' && inputs.mode != 'dry-run' }}
+        run: |
+          if [ ! -f seen_posts.json ]; then
+            echo "No seen_posts.json found; skipping state push."
+            exit 0
+          fi
+
+          cp seen_posts.json /tmp/seen_posts.json
+          rm -f seen_posts.json
+
+          if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
+            git fetch --depth=1 origin state:refs/remotes/origin/state
+            git checkout -B state origin/state
+          else
+            git checkout --orphan state
+            git rm -rf --quiet . || true
+          fi
+
+          cp /tmp/seen_posts.json seen_posts.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f seen_posts.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update seen_posts.json"
+            git push origin HEAD:refs/heads/state
+          else
+            echo "seen_posts.json unchanged; skipping push."
+          fi
