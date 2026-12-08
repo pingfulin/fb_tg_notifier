@@ -390,6 +390,1316 @@
       "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F",
       "published_at": "2026-12-08 10:50:17 (UTC+8)",
       "feed": "[#博訓中心首頁]"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=27453625E986D2F7": {
+      "seen_at": "2026-12-08T14:00:39.546337+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=27453625E986D2F7",
+      "published_at": "2026-05-21",
+      "feed": "[#博訓中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=FFDB6370430189E9": {
+      "seen_at": "2026-12-08T14:00:39.548776+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=FFDB6370430189E9",
+      "published_at": "2026-10-22",
+      "feed": "[#博訓中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=EFF2AFCE6DA5A163": {
+      "seen_at": "2026-12-08T14:00:39.550476+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=EFF2AFCE6DA5A163",
+      "published_at": "2026-11-03",
+      "feed": "[#博訓中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F": {
+      "seen_at": "2026-12-08T14:00:43.459555+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F",
+      "published_at": "2026-12-08 09:49:00 (UTC+8)",
+      "feed": "[#博訓中心首頁]"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=B3D3DB646FA7FC78": {
+      "seen_at": "2026-12-08T14:00:50.602535+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=B3D3DB646FA7FC78",
+      "published_at": "2026-10-06",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4F4955C62328D975": {
+      "seen_at": "2026-12-08T14:00:50.604362+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4F4955C62328D975",
+      "published_at": "2026-10-19",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=E93DA7EE1235A453": {
+      "seen_at": "2026-12-08T14:00:50.605638+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=E93DA7EE1235A453",
+      "published_at": "2026-10-19",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=37B8BC9AC9128C81": {
+      "seen_at": "2026-12-08T14:00:50.606876+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=37B8BC9AC9128C81",
+      "published_at": "2026-10-19",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=B094A72CAAC44273": {
+      "seen_at": "2026-12-08T14:00:50.608195+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=B094A72CAAC44273",
+      "published_at": "2026-10-21",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=270DE1FEFFF60A5A": {
+      "seen_at": "2026-12-08T14:00:50.609420+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=270DE1FEFFF60A5A",
+      "published_at": "2026-10-22",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=90772DF4A87DE5F1": {
+      "seen_at": "2026-12-08T14:00:50.610602+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=90772DF4A87DE5F1",
+      "published_at": "2026-10-29",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4C238166CBD3CCC7": {
+      "seen_at": "2026-12-08T14:00:50.611878+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4C238166CBD3CCC7",
+      "published_at": "2026-10-30",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=EEA056E7183B7033": {
+      "seen_at": "2026-12-08T14:00:50.613353+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=EEA056E7183B7033",
+      "published_at": "2026-11-03",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=21127ACEEAD73B11": {
+      "seen_at": "2026-12-08T14:00:50.614656+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=21127ACEEAD73B11",
+      "published_at": "2026-11-03",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4139D78CA33915EB": {
+      "seen_at": "2026-12-08T14:00:50.615912+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4139D78CA33915EB",
+      "published_at": "2026-11-09",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=311128BE38F9587A": {
+      "seen_at": "2026-12-08T14:00:50.617216+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=311128BE38F9587A",
+      "published_at": "2026-11-17",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=624ED7601448BBDA": {
+      "seen_at": "2026-12-08T14:00:50.618556+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=624ED7601448BBDA",
+      "published_at": "2026-11-19",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=83A08392F1AC2F35": {
+      "seen_at": "2026-12-08T14:00:50.619875+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=83A08392F1AC2F35",
+      "published_at": "2026-11-19",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4F640855A2790505": {
+      "seen_at": "2026-12-08T14:00:50.621194+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=4F640855A2790505",
+      "published_at": "2026-12-01 16:52:00 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=EB6F7948BBC8EC45": {
+      "seen_at": "2026-12-08T14:00:50.622687+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=EB6F7948BBC8EC45",
+      "published_at": "2026-12-02 17:07:00 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=E333AFCE2E0C80F2": {
+      "seen_at": "2026-12-08T14:00:50.624019+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=E333AFCE2E0C80F2",
+      "published_at": "2026-12-03 08:44:00 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=40A97BA93578457E": {
+      "seen_at": "2026-12-08T14:00:50.625422+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=40A97BA93578457E",
+      "published_at": "2026-12-04 11:47:00 (UTC+8)",
+      "feed": "[#勞工局首頁]",
+      "skipped": "too_old"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=A7155D10FCEC3483": {
+      "seen_at": "2026-12-08T14:00:51.064006+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=A7155D10FCEC3483",
+      "published_at": "2026-12-08 12:02:00 (UTC+8)",
+      "feed": "[#勞工局首頁]"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=1CB9744BDD0B53F1": {
+      "seen_at": "2026-12-08T14:00:51.566297+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=1CB9744BDD0B53F1",
+      "published_at": "2026-12-08 17:28:00 (UTC+8)",
+      "feed": "[#勞工局首頁]"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=A2BF801EC258056D": {
+      "seen_at": "2026-12-08T14:00:56.825338+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=A2BF801EC258056D",
+      "published_at": "2026-01-29",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=2889E5BCD81B2812": {
+      "seen_at": "2026-12-08T14:00:56.870615+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=2889E5BCD81B2812",
+      "published_at": "2026-02-13",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=6400AF2F4F4E1139": {
+      "seen_at": "2026-12-08T14:00:56.872507+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=6400AF2F4F4E1139",
+      "published_at": "2026-04-08",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=61430A47BFA5FF0A": {
+      "seen_at": "2026-12-08T14:00:56.873929+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=61430A47BFA5FF0A",
+      "published_at": "2026-07-21",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=EB611BB3427A6493": {
+      "seen_at": "2026-12-08T14:00:56.875389+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=EB611BB3427A6493",
+      "published_at": "2026-07-31",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=6C5B13906870DE0A": {
+      "seen_at": "2026-12-08T14:00:56.876849+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=6C5B13906870DE0A",
+      "published_at": "2026-09-07",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=EDDCA026B61CA4C8": {
+      "seen_at": "2026-12-08T14:00:56.878260+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=EDDCA026B61CA4C8",
+      "published_at": "2026-09-30",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=D6414C8BC78FA14A": {
+      "seen_at": "2026-12-08T14:00:56.879686+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=D6414C8BC78FA14A",
+      "published_at": "2026-10-08",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=2C10BAF1CF54C482": {
+      "seen_at": "2026-12-08T14:00:56.881075+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=2C10BAF1CF54C482",
+      "published_at": "2026-10-20",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=DEC4B5A2A0230487": {
+      "seen_at": "2026-12-08T14:00:56.882492+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=DEC4B5A2A0230487",
+      "published_at": "2026-10-21",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=1009196E69D511DB": {
+      "seen_at": "2026-12-08T14:00:56.883981+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=1009196E69D511DB",
+      "published_at": "2026-10-28",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=78D373BA3D949600": {
+      "seen_at": "2026-12-08T14:00:56.885431+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=78D373BA3D949600",
+      "published_at": "2026-11-19",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=1C454A9E5CAECA6E": {
+      "seen_at": "2026-12-08T14:00:56.886915+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=1C454A9E5CAECA6E",
+      "published_at": "2026-11-23",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=205B30AB5A140FC4": {
+      "seen_at": "2026-12-08T14:00:56.888439+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=205B30AB5A140FC4",
+      "published_at": "2026-11-26",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=D7D9D8338A5892E6": {
+      "seen_at": "2026-12-08T14:00:56.889850+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=D7D9D8338A5892E6",
+      "published_at": "2026-11-30 13:54:00 (UTC+8)",
+      "feed": "[#訓就中心首頁]",
+      "skipped": "too_old"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=EF21E40D752EFEBC": {
+      "seen_at": "2026-12-08T14:00:57.246488+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=EF21E40D752EFEBC",
+      "published_at": "2026-12-07 16:44:00 (UTC+8)",
+      "feed": "[#訓就中心首頁]"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=FC22F0E013FEC00B": {
+      "seen_at": "2026-12-08T14:01:01.958703+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=FC22F0E013FEC00B",
+      "published_at": "2025-12-30",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=F1632C828B190B35": {
+      "seen_at": "2026-12-08T14:01:01.960892+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=F1632C828B190B35",
+      "published_at": "2026-02-06",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=1CC8B4D78C6586D5": {
+      "seen_at": "2026-12-08T14:01:01.971141+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=1CC8B4D78C6586D5",
+      "published_at": "2026-03-17",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=4727B535272B424D": {
+      "seen_at": "2026-12-08T14:01:01.972992+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=4727B535272B424D",
+      "published_at": "2026-04-07",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=24F848CD6B7C4A41": {
+      "seen_at": "2026-12-08T14:01:01.981593+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=24F848CD6B7C4A41",
+      "published_at": "2026-04-23",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=11214C91099B6EF5": {
+      "seen_at": "2026-12-08T14:01:01.983356+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=11214C91099B6EF5",
+      "published_at": "2026-04-23",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=8F1C3E21F73FCEBE": {
+      "seen_at": "2026-12-08T14:01:01.985039+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=8F1C3E21F73FCEBE",
+      "published_at": "2026-04-29",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=E8FDF744F244275C": {
+      "seen_at": "2026-12-08T14:01:01.986882+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=E8FDF744F244275C",
+      "published_at": "2026-05-12",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=2EDECAA622DDA785": {
+      "seen_at": "2026-12-08T14:01:01.988612+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=2EDECAA622DDA785",
+      "published_at": "2026-06-02",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=2E16F856174DE921": {
+      "seen_at": "2026-12-08T14:01:01.990290+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=2E16F856174DE921",
+      "published_at": "2026-06-08",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=413B9D8DE99D6388": {
+      "seen_at": "2026-12-08T14:01:01.991961+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=413B9D8DE99D6388",
+      "published_at": "2026-06-11",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=3C268C7ADBBFB322": {
+      "seen_at": "2026-12-08T14:01:01.993649+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=3C268C7ADBBFB322",
+      "published_at": "2026-06-22",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=69D0EE4970698E89": {
+      "seen_at": "2026-12-08T14:01:01.995369+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=69D0EE4970698E89",
+      "published_at": "2026-07-03",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=86A037E5153D2EC8": {
+      "seen_at": "2026-12-08T14:01:01.997220+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=86A037E5153D2EC8",
+      "published_at": "2026-07-03",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=07F4DAE8CB59C1C5": {
+      "seen_at": "2026-12-08T14:01:01.998806+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=07F4DAE8CB59C1C5",
+      "published_at": "2026-07-07",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=A0E43CB9170071EA": {
+      "seen_at": "2026-12-08T14:01:02.000424+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=A0E43CB9170071EA",
+      "published_at": "2026-07-09",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=A7B9C10DD7B81F7B": {
+      "seen_at": "2026-12-08T14:01:02.002057+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=A7B9C10DD7B81F7B",
+      "published_at": "2026-07-10",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=824157FA357FC7C4": {
+      "seen_at": "2026-12-08T14:01:02.003658+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=824157FA357FC7C4",
+      "published_at": "2026-07-16",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=512B8767206FC481": {
+      "seen_at": "2026-12-08T14:01:02.005274+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=512B8767206FC481",
+      "published_at": "2026-07-20",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=BF56654125B41CE3": {
+      "seen_at": "2026-12-08T14:01:02.007172+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=BF56654125B41CE3",
+      "published_at": "2026-07-30",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=4285C662543FBB52": {
+      "seen_at": "2026-12-08T14:01:02.008914+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=4285C662543FBB52",
+      "published_at": "2026-08-06",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=3B30688356E94C33": {
+      "seen_at": "2026-12-08T14:01:02.010577+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=3B30688356E94C33",
+      "published_at": "2026-08-19",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=E86D9089846BB9B1": {
+      "seen_at": "2026-12-08T14:01:02.012366+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=E86D9089846BB9B1",
+      "published_at": "2026-09-18",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=AC6657553BEEFE5C": {
+      "seen_at": "2026-12-08T14:01:02.014105+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=AC6657553BEEFE5C",
+      "published_at": "2026-09-25",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=59C74F94FED77625": {
+      "seen_at": "2026-12-08T14:01:02.015789+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=59C74F94FED77625",
+      "published_at": "2026-10-06",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=B92703F734699E79": {
+      "seen_at": "2026-12-08T14:01:02.017563+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=B92703F734699E79",
+      "published_at": "2026-11-10",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=78E8427A59D171D9": {
+      "seen_at": "2026-12-08T14:01:02.019280+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=78E8427A59D171D9",
+      "published_at": "2026-11-24",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=FD1313A92B633034": {
+      "seen_at": "2026-12-08T14:01:02.020962+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=FD1313A92B633034",
+      "published_at": "2026-12-03 08:32:00 (UTC+8)",
+      "feed": "[#勞檢處首頁]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/198942/": {
+      "seen_at": "2026-12-08T14:01:03.509308+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/198942/",
+      "published_at": "2026-02-05 23:55:33 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/198979/": {
+      "seen_at": "2026-12-08T14:01:03.511469+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/198979/",
+      "published_at": "2026-02-06 21:56:58 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/198986/": {
+      "seen_at": "2026-12-08T14:01:03.533040+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/198986/",
+      "published_at": "2026-02-07 02:12:33 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/199158/": {
+      "seen_at": "2026-12-08T14:01:03.535128+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/199158/",
+      "published_at": "2026-02-13 02:11:39 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/199190/": {
+      "seen_at": "2026-12-08T14:01:03.537003+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/199190/",
+      "published_at": "2026-02-14 01:26:50 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/199587/": {
+      "seen_at": "2026-12-08T14:01:03.538901+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/199587/",
+      "published_at": "2026-03-04 00:28:42 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/199642/": {
+      "seen_at": "2026-12-08T14:01:03.540884+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/199642/",
+      "published_at": "2026-03-06 02:55:01 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/200817/": {
+      "seen_at": "2026-12-08T14:01:03.542739+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/200817/",
+      "published_at": "2026-03-31 16:01:25 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/200622/": {
+      "seen_at": "2026-12-08T14:01:03.544647+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/200622/",
+      "published_at": "2026-03-31 22:40:11 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/202384/": {
+      "seen_at": "2026-12-08T14:01:03.546455+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/202384/",
+      "published_at": "2026-04-15 18:12:40 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/202632/": {
+      "seen_at": "2026-12-08T14:01:03.548275+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/202632/",
+      "published_at": "2026-04-22 01:55:25 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/202693/": {
+      "seen_at": "2026-12-08T14:01:03.550278+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/202693/",
+      "published_at": "2026-04-23 00:11:26 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/202773/": {
+      "seen_at": "2026-12-08T14:01:03.552101+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/202773/",
+      "published_at": "2026-04-24 20:35:51 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/200668/": {
+      "seen_at": "2026-12-08T14:01:03.553979+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/200668/",
+      "published_at": "2026-04-29 17:34:18 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/202870/": {
+      "seen_at": "2026-12-08T14:01:03.555911+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/202870/",
+      "published_at": "2026-04-30 01:06:39 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203416/": {
+      "seen_at": "2026-12-08T14:01:03.581223+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203416/",
+      "published_at": "2026-05-05 00:19:15 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203493/": {
+      "seen_at": "2026-12-08T14:01:03.583347+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203493/",
+      "published_at": "2026-05-06 22:43:39 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203630/": {
+      "seen_at": "2026-12-08T14:01:03.585168+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203630/",
+      "published_at": "2026-05-08 19:47:59 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203872/": {
+      "seen_at": "2026-12-08T14:01:03.587065+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203872/",
+      "published_at": "2026-05-19 19:40:21 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203886/": {
+      "seen_at": "2026-12-08T14:01:03.588996+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203886/",
+      "published_at": "2026-05-19 21:41:23 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203904/": {
+      "seen_at": "2026-12-08T14:01:03.590870+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203904/",
+      "published_at": "2026-05-19 21:53:59 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/204184/": {
+      "seen_at": "2026-12-08T14:01:03.661369+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/204184/",
+      "published_at": "2026-05-30 02:04:34 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/204576/": {
+      "seen_at": "2026-12-08T14:01:03.663553+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/204576/",
+      "published_at": "2026-06-11 02:24:23 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/204647/": {
+      "seen_at": "2026-12-08T14:01:03.670106+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/204647/",
+      "published_at": "2026-06-12 12:00:00 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/204654/": {
+      "seen_at": "2026-12-08T14:01:03.672474+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/204654/",
+      "published_at": "2026-06-12 12:00:00 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/206778/": {
+      "seen_at": "2026-12-08T14:01:03.674508+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/206778/",
+      "published_at": "2026-06-17 23:50:46 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/207040/": {
+      "seen_at": "2026-12-08T14:01:03.676561+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/207040/",
+      "published_at": "2026-06-24 23:26:54 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/207111/": {
+      "seen_at": "2026-12-08T14:01:03.678607+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/207111/",
+      "published_at": "2026-06-26 00:35:27 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/204714/": {
+      "seen_at": "2026-12-08T14:01:03.680596+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/204714/",
+      "published_at": "2026-06-30 00:55:13 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/207221/": {
+      "seen_at": "2026-12-08T14:01:03.682648+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/207221/",
+      "published_at": "2026-06-30 02:12:12 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/207590/": {
+      "seen_at": "2026-12-08T14:01:03.684697+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/207590/",
+      "published_at": "2026-07-01 19:18:36 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/210092/": {
+      "seen_at": "2026-12-08T14:01:03.686871+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/210092/",
+      "published_at": "2026-07-16 23:34:42 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/210244/": {
+      "seen_at": "2026-12-08T14:01:03.688982+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/210244/",
+      "published_at": "2026-07-18 01:04:26 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/210227/": {
+      "seen_at": "2026-12-08T14:01:03.691041+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/210227/",
+      "published_at": "2026-07-18 01:07:16 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/210688/": {
+      "seen_at": "2026-12-08T14:01:03.693165+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/210688/",
+      "published_at": "2026-07-31 19:50:07 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/210691/": {
+      "seen_at": "2026-12-08T14:01:03.695294+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/210691/",
+      "published_at": "2026-07-31 21:40:05 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/203458/": {
+      "seen_at": "2026-12-08T14:01:03.697335+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/203458/",
+      "published_at": "2026-08-04 18:23:05 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/210997/": {
+      "seen_at": "2026-12-08T14:01:03.699441+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/210997/",
+      "published_at": "2026-08-04 22:05:04 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/211262/": {
+      "seen_at": "2026-12-08T14:01:03.701556+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/211262/",
+      "published_at": "2026-08-12 01:07:30 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212219/": {
+      "seen_at": "2026-12-08T14:01:03.703650+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212219/",
+      "published_at": "2026-09-09 18:39:33 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212270/": {
+      "seen_at": "2026-12-08T14:01:03.705796+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212270/",
+      "published_at": "2026-09-10 20:19:57 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212384/": {
+      "seen_at": "2026-12-08T14:01:03.707978+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212384/",
+      "published_at": "2026-09-15 23:24:12 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212468/": {
+      "seen_at": "2026-12-08T14:01:03.710172+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212468/",
+      "published_at": "2026-09-18 23:17:26 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212557/": {
+      "seen_at": "2026-12-08T14:01:03.712293+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212557/",
+      "published_at": "2026-09-23 00:13:35 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212554/": {
+      "seen_at": "2026-12-08T14:01:03.714639+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212554/",
+      "published_at": "2026-09-23 17:02:31 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212701/": {
+      "seen_at": "2026-12-08T14:01:03.716959+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212701/",
+      "published_at": "2026-09-24 23:46:58 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/212738/": {
+      "seen_at": "2026-12-08T14:01:03.719879+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/212738/",
+      "published_at": "2026-09-25 02:50:46 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/213767/": {
+      "seen_at": "2026-12-08T14:01:03.722253+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/213767/",
+      "published_at": "2026-10-22 21:16:03 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/214823/": {
+      "seen_at": "2026-12-08T14:01:03.724580+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/214823/",
+      "published_at": "2026-10-28 23:21:55 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/206967/": {
+      "seen_at": "2026-12-08T14:01:03.726910+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/206967/",
+      "published_at": "2026-11-02 21:08:08 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/215114/": {
+      "seen_at": "2026-12-08T14:01:03.729298+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/215114/",
+      "published_at": "2026-11-03 23:54:30 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/215089/": {
+      "seen_at": "2026-12-08T14:01:03.731718+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/215089/",
+      "published_at": "2026-11-10 02:44:42 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/215358/": {
+      "seen_at": "2026-12-08T14:01:03.734086+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/215358/",
+      "published_at": "2026-11-11 00:27:07 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/215277/": {
+      "seen_at": "2026-12-08T14:01:03.736506+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/215277/",
+      "published_at": "2026-11-11 02:21:20 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/214908/": {
+      "seen_at": "2026-12-08T14:01:03.761619+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/214908/",
+      "published_at": "2026-11-16 22:43:15 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/213772/": {
+      "seen_at": "2026-12-08T14:01:03.764279+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/213772/",
+      "published_at": "2026-11-16 22:47:01 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/216818/": {
+      "seen_at": "2026-12-08T14:01:03.767311+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/216818/",
+      "published_at": "2026-11-24 20:58:16 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/216863/": {
+      "seen_at": "2026-12-08T14:01:03.769903+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/216863/",
+      "published_at": "2026-11-25 02:47:02 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/218040/": {
+      "seen_at": "2026-12-08T14:01:03.772483+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/218040/",
+      "published_at": "2026-12-01 23:36:39 (UTC+8)",
+      "feed": "[#職安署新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/219210/": {
+      "seen_at": "2026-12-08T14:01:04.144632+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/219210/",
+      "published_at": "2026-12-08 22:05:01 (UTC+8)",
+      "feed": "[#職安署新聞稿]"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/98948/": {
+      "seen_at": "2026-12-08T14:01:05.959523+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/98948/",
+      "published_at": "2026-09-04 23:40:57 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/98953/": {
+      "seen_at": "2026-12-08T14:01:05.962133+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/98953/",
+      "published_at": "2026-09-08 21:50:42 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/98988/": {
+      "seen_at": "2026-12-08T14:01:05.964456+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/98988/",
+      "published_at": "2026-09-10 21:20:24 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99001/": {
+      "seen_at": "2026-12-08T14:01:05.966726+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99001/",
+      "published_at": "2026-09-11 21:50:46 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99021/": {
+      "seen_at": "2026-12-08T14:01:05.968950+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99021/",
+      "published_at": "2026-09-14 18:12:31 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99057/": {
+      "seen_at": "2026-12-08T14:01:05.971214+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99057/",
+      "published_at": "2026-09-16 00:44:33 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99061/": {
+      "seen_at": "2026-12-08T14:01:05.973487+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99061/",
+      "published_at": "2026-09-16 18:30:11 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99126/": {
+      "seen_at": "2026-12-08T14:01:05.975678+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99126/",
+      "published_at": "2026-09-18 21:50:33 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99111/": {
+      "seen_at": "2026-12-08T14:01:05.978030+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99111/",
+      "published_at": "2026-09-18 22:57:24 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99138/": {
+      "seen_at": "2026-12-08T14:01:05.980304+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99138/",
+      "published_at": "2026-09-19 19:16:53 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99146/": {
+      "seen_at": "2026-12-08T14:01:05.982561+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99146/",
+      "published_at": "2026-09-22 21:50:55 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99204/": {
+      "seen_at": "2026-12-08T14:01:05.984897+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99204/",
+      "published_at": "2026-09-29 00:22:23 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99220/": {
+      "seen_at": "2026-12-08T14:01:05.987232+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99220/",
+      "published_at": "2026-09-29 22:20:23 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99216/": {
+      "seen_at": "2026-12-08T14:01:05.989917+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99216/",
+      "published_at": "2026-09-29 23:47:58 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99195/": {
+      "seen_at": "2026-12-08T14:01:05.992298+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99195/",
+      "published_at": "2026-09-30 00:17:32 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99227/": {
+      "seen_at": "2026-12-08T14:01:05.994622+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99227/",
+      "published_at": "2026-09-30 17:58:42 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99243/": {
+      "seen_at": "2026-12-08T14:01:05.996911+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99243/",
+      "published_at": "2026-10-01 21:50:33 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99260/": {
+      "seen_at": "2026-12-08T14:01:05.999180+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99260/",
+      "published_at": "2026-10-02 21:50:54 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99271/": {
+      "seen_at": "2026-12-08T14:01:06.001477+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99271/",
+      "published_at": "2026-10-02 23:24:02 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99431/": {
+      "seen_at": "2026-12-08T14:01:06.003800+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99431/",
+      "published_at": "2026-10-06 21:50:20 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99440/": {
+      "seen_at": "2026-12-08T14:01:06.011405+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99440/",
+      "published_at": "2026-10-07 17:58:39 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99470/": {
+      "seen_at": "2026-12-08T14:01:06.013723+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99470/",
+      "published_at": "2026-10-08 17:58:01 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99483/": {
+      "seen_at": "2026-12-08T14:01:06.016065+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99483/",
+      "published_at": "2026-10-13 01:13:04 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99519/": {
+      "seen_at": "2026-12-08T14:01:06.018438+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99519/",
+      "published_at": "2026-10-13 22:09:45 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99490/": {
+      "seen_at": "2026-12-08T14:01:06.020935+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99490/",
+      "published_at": "2026-10-13 23:10:55 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99525/": {
+      "seen_at": "2026-12-08T14:01:06.023298+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99525/",
+      "published_at": "2026-10-14 17:58:13 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99548/": {
+      "seen_at": "2026-12-08T14:01:06.025673+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99548/",
+      "published_at": "2026-10-15 22:19:17 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99551/": {
+      "seen_at": "2026-12-08T14:01:06.028078+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99551/",
+      "published_at": "2026-10-16 03:32:58 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99537/": {
+      "seen_at": "2026-12-08T14:01:06.030448+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99537/",
+      "published_at": "2026-10-16 21:50:12 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99669/": {
+      "seen_at": "2026-12-08T14:01:06.032842+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99669/",
+      "published_at": "2026-10-20 21:50:36 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99713/": {
+      "seen_at": "2026-12-08T14:01:06.035243+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99713/",
+      "published_at": "2026-10-22 18:08:06 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99723/": {
+      "seen_at": "2026-12-08T14:01:06.037604+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99723/",
+      "published_at": "2026-10-23 16:25:25 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99735/": {
+      "seen_at": "2026-12-08T14:01:06.040018+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99735/",
+      "published_at": "2026-10-27 17:34:52 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99680/": {
+      "seen_at": "2026-12-08T14:01:06.042503+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99680/",
+      "published_at": "2026-10-28 23:34:46 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99885/": {
+      "seen_at": "2026-12-08T14:01:06.044944+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99885/",
+      "published_at": "2026-10-30 17:58:54 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99893/": {
+      "seen_at": "2026-12-08T14:01:06.047351+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99893/",
+      "published_at": "2026-10-30 21:50:02 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99897/": {
+      "seen_at": "2026-12-08T14:01:06.049800+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99897/",
+      "published_at": "2026-10-30 21:50:02 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99992/": {
+      "seen_at": "2026-12-08T14:01:06.052260+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99992/",
+      "published_at": "2026-11-03 01:44:34 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99996/": {
+      "seen_at": "2026-12-08T14:01:06.055064+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99996/",
+      "published_at": "2026-11-03 19:00:38 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99999/": {
+      "seen_at": "2026-12-08T14:01:06.057613+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99999/",
+      "published_at": "2026-11-03 21:50:41 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100035/": {
+      "seen_at": "2026-12-08T14:01:06.078350+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100035/",
+      "published_at": "2026-11-05 17:55:20 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/99901/": {
+      "seen_at": "2026-12-08T14:01:06.081276+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/99901/",
+      "published_at": "2026-11-05 22:15:57 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100056/": {
+      "seen_at": "2026-12-08T14:01:06.084007+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100056/",
+      "published_at": "2026-11-06 01:36:04 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100053/": {
+      "seen_at": "2026-12-08T14:01:06.086676+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100053/",
+      "published_at": "2026-11-06 21:50:45 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100067/": {
+      "seen_at": "2026-12-08T14:01:06.090877+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100067/",
+      "published_at": "2026-11-06 23:30:47 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100074/": {
+      "seen_at": "2026-12-08T14:01:06.093544+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100074/",
+      "published_at": "2026-11-09 18:58:48 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100082/": {
+      "seen_at": "2026-12-08T14:01:06.096175+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100082/",
+      "published_at": "2026-11-10 21:50:13 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100094/": {
+      "seen_at": "2026-12-08T14:01:06.098925+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100094/",
+      "published_at": "2026-11-13 21:50:29 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/100107/": {
+      "seen_at": "2026-12-08T14:01:06.101553+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/100107/",
+      "published_at": "2026-11-14 00:25:32 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101248/": {
+      "seen_at": "2026-12-08T14:01:06.104195+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101248/",
+      "published_at": "2026-11-19 01:02:12 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101350/": {
+      "seen_at": "2026-12-08T14:01:06.106808+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101350/",
+      "published_at": "2026-11-20 21:50:19 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101377/": {
+      "seen_at": "2026-12-08T14:01:06.109407+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101377/",
+      "published_at": "2026-11-25 22:07:27 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101405/": {
+      "seen_at": "2026-12-08T14:01:06.111971+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101405/",
+      "published_at": "2026-11-27 21:50:16 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101409/": {
+      "seen_at": "2026-12-08T14:01:06.114579+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101409/",
+      "published_at": "2026-11-27 21:50:16 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101424/": {
+      "seen_at": "2026-12-08T14:01:06.117314+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101424/",
+      "published_at": "2026-12-01 01:05:12 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101431/": {
+      "seen_at": "2026-12-08T14:01:06.119935+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101431/",
+      "published_at": "2026-12-01 17:58:39 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101324/": {
+      "seen_at": "2026-12-08T14:01:06.122556+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101324/",
+      "published_at": "2026-12-01 19:24:09 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/101437/": {
+      "seen_at": "2026-12-08T14:01:06.125234+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/101437/",
+      "published_at": "2026-12-02 01:08:04 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/102456/": {
+      "seen_at": "2026-12-08T14:01:06.127909+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102456/",
+      "published_at": "2026-12-04 22:24:13 (UTC+8)",
+      "feed": "[#勞動部新聞稿]",
+      "skipped": "too_old"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/102532/": {
+      "seen_at": "2026-12-08T14:01:06.490571+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102532/",
+      "published_at": "2026-12-08 22:11:57 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
     }
   }
 }
