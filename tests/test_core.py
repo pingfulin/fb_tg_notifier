@@ -13,6 +13,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.alerts import (
+    AlertCandidate,
+    AlertStateStore,
+    FeedOutcome,
+    RecoveryCandidate,
+    format_alert_message,
+    format_recovery_message,
+)
 from src.dedup import SeenPostsStore, normalize_post_key
 
 try:
@@ -21,11 +29,15 @@ try:
         FacebookFetchError,
         FacebookPost,
         FacebookRssFetcher,
+        KcgHtmlFetcher,
         html_to_plain_text,
+        parse_kcg_detail_page,
+        parse_kcg_list_items,
         parse_posts_from_rss,
     )
     from src.main import (
         FeedSource,
+        build_fetcher,
         is_post_expired,
         load_feeds_from_file,
         run_feeds_once,
@@ -233,6 +245,118 @@ class TestFacebookFetcher(unittest.TestCase):
         with self.assertRaises(FacebookFetchError):
             fetcher.fetch_latest_posts()
 
+    def test_parse_kcg_list_and_detail_pages(self) -> None:
+        list_html = """
+        <table>
+          <tr><th>上版日期</th><th>主題</th></tr>
+          <tr>
+            <td><span class="cell-td">上版日期</span><p>115-05-21</p></td>
+            <td><span class="cell-td">主題</span><p><a href="News_Content.aspx?n=1&amp;sms=2&amp;s=OLD1">舊置頂公告</a></p></td>
+          </tr>
+          <tr>
+            <td><span class="cell-td">上版日期</span><p>115-12-08</p></td>
+            <td><span class="cell-td">主題</span><p><a href="News_Content.aspx?n=1&amp;sms=2&amp;s=NEW1">身障職缺 &amp; 徵才</a></p></td>
+          </tr>
+        </table>
+        """
+        base_url = "https://poai.kcg.gov.tw/News.aspx?n=1&sms=2"
+        items = parse_kcg_list_items(list_html, base_url=base_url)
+        self.assertEqual(
+            items,
+            [
+                ("https://poai.kcg.gov.tw/News_Content.aspx?n=1&sms=2&s=OLD1", "舊置頂公告", "115-05-21"),
+                ("https://poai.kcg.gov.tw/News_Content.aspx?n=1&sms=2&s=NEW1", "身障職缺 & 徵才", "115-12-08"),
+            ],
+        )
+
+        detail_html = """
+        <html><head><meta name="DC.Date" content="2026/12/08" /></head><body>
+          <div class="data_midlle_news_box01"><ul>資料更新時間：115-12-08 09:49</ul></div>
+          <div class="data_midlle_news_box02"><p>第一段說明</p><p>第二段說明</p></div>
+        </body></html>
+        """
+        text, ct, pub = parse_kcg_detail_page(
+            detail_html,
+            fallback_title="身障職缺 & 徵才",
+            fallback_date="115-12-08",
+        )
+        self.assertEqual(text, "身障職缺 & 徵才\n第一段說明\n\n第二段說明")
+        self.assertEqual(pub, "2026-12-08 09:49:00 (UTC+8)")
+        self.assertIsNotNone(ct)
+
+    def test_kcg_html_fetcher_skips_old_details_and_handles_detail_failure(self) -> None:
+        list_html = """
+        <table>
+          <tr>
+            <td><p>115-05-21</p></td>
+            <td><a href="News_Content.aspx?n=1&sms=2&s=OLD">置頂舊文</a></td>
+          </tr>
+          <tr>
+            <td><p>115-12-07</p></td>
+            <td><a href="News_Content.aspx?n=1&sms=2&s=FAIL">內頁暫時失敗</a></td>
+          </tr>
+          <tr>
+            <td><p>115-12-08</p></td>
+            <td><a href="News_Content.aspx?n=1&sms=2&s=NEW">最新消息</a></td>
+          </tr>
+        </table>
+        """.encode("utf-8")
+        detail_new = """
+        <div class="data_midlle_news_box01"><ul>資料更新時間：115-12-08 10:15</ul></div>
+        <div class="data_midlle_news_box02"><p>詳細內容</p></div>
+        """.encode("utf-8")
+
+        list_url = "https://labor.kcg.gov.tw/News.aspx?n=1&sms=2"
+        new_url = "https://labor.kcg.gov.tw/News_Content.aspx?n=1&sms=2&s=NEW"
+        fail_url = "https://labor.kcg.gov.tw/News_Content.aspx?n=1&sms=2&s=FAIL"
+
+        def fake_get(url: str, **kwargs: object) -> MagicMock:
+            resp = MagicMock(spec=requests.Response)
+            if url == list_url:
+                resp.status_code = 200
+                resp.content = list_html
+            elif url == new_url:
+                resp.status_code = 200
+                resp.content = detail_new
+            elif url == fail_url:
+                resp.status_code = 500
+                resp.content = b""
+            else:
+                raise AssertionError(f"Old item detail should not be fetched: {url}")
+            return resp
+
+        session = MagicMock(spec=requests.Session)
+        session.get.side_effect = fake_get
+
+        fetcher = KcgHtmlFetcher(list_url=list_url, session=session, detail_max_age_days=7.0)
+        # Fix now_ts at 2026-12-08 12:00:00 UTC+8 (epoch 1796702400)
+        posts = fetcher.fetch_latest_posts(now_ts=1796702400)
+
+        self.assertEqual([p.url for p in posts], [
+            "https://labor.kcg.gov.tw/News_Content.aspx?n=1&sms=2&s=OLD",
+            fail_url,
+            new_url,
+        ])
+        self.assertEqual(posts[0].published_at, "2026-05-21")
+        self.assertEqual(posts[1].text, "內頁暫時失敗")
+        self.assertEqual(posts[1].published_at, "2026-12-07")
+        self.assertEqual(posts[2].text, "最新消息\n詳細內容")
+        self.assertEqual(posts[2].published_at, "2026-12-08 10:15:00 (UTC+8)")
+
+    def test_kcg_and_rss_raise_on_empty_or_non_rss_payload(self) -> None:
+        with self.assertRaises(FacebookFetchError):
+            parse_posts_from_rss("<html><body>Not an RSS feed</body></html>")
+
+        session = MagicMock(spec=requests.Session)
+        resp = MagicMock(spec=requests.Response)
+        resp.status_code = 200
+        resp.content = b"<html><body>Layout changed</body></html>"
+        session.get.return_value = resp
+
+        fetcher = KcgHtmlFetcher(list_url="https://labor.kcg.gov.tw/News.aspx?n=1&sms=2", session=session)
+        with self.assertRaises(FacebookFetchError):
+            fetcher.fetch_latest_posts()
+
 
 @unittest.skipUnless(HAS_REQUESTS, "requests is not installed in the current environment")
 class TestMainPipeline(unittest.TestCase):
@@ -324,6 +448,43 @@ class TestMainPipeline(unittest.TestCase):
             bad_path.write_text(json.dumps([{"name": "[#OnlyName]"}]), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_feeds_from_file(bad_path)
+
+            kcg_path = Path(tmpdir) / "kcg_feeds.json"
+            kcg_path.write_text(
+                json.dumps([
+                    {
+                        "name": "[#勞工局首頁]",
+                        "type": "kcg_html",
+                        "url": "https://labor.kcg.gov.tw/News.aspx?n=1&sms=2",
+                    }
+                ], ensure_ascii=False),
+                encoding="utf-8",
+            )
+            kcg_feeds = load_feeds_from_file(kcg_path)
+            self.assertEqual(
+                kcg_feeds,
+                [
+                    FeedSource(
+                        name="[#勞工局首頁]",
+                        rss_url="https://labor.kcg.gov.tw/News.aspx?n=1&sms=2",
+                        enabled=True,
+                        chat_id=None,
+                        source_type="kcg_html",
+                    )
+                ],
+            )
+            self.assertIsInstance(
+                build_fetcher(kcg_feeds[0], timeout_seconds=10.0, session=MagicMock(spec=requests.Session)),
+                KcgHtmlFetcher,
+            )
+
+            bad_type_path = Path(tmpdir) / "bad_type.json"
+            bad_type_path.write_text(
+                json.dumps([{"name": "[#X]", "type": "unknown", "url": "https://example.com"}]),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                load_feeds_from_file(bad_type_path)
 
     def test_run_feeds_once_isolates_failures_skips_disabled_and_routes_chat_id(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -465,6 +626,160 @@ class TestMainPipeline(unittest.TestCase):
             self.assertTrue(reloaded.is_seen(post_id="old_very"))
             self.assertTrue(reloaded.is_seen(post_id="fresh_1"))
             self.assertTrue(reloaded.is_seen(post_id="no_time"))
+
+
+@unittest.skipUnless(HAS_REQUESTS, "requests is not installed in the current environment")
+class TestAlertStateAndNotifications(unittest.TestCase):
+    def test_alert_threshold_cooldown_and_recovery_lifecycle(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "alert_state.json"
+            store = AlertStateStore(
+                state_path,
+                failure_threshold=2,
+                cooldown_seconds=3600,
+            )
+
+            # 1st failure: below threshold -> no alert, but persisted.
+            alerts, recoveries = store.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test", error="HTTP 502")],
+                now_ts=1000,
+            )
+            self.assertEqual(alerts, [])
+            self.assertEqual(recoveries, [])
+            store.save()
+
+            # 2nd consecutive failure: triggers alert.
+            reloaded = AlertStateStore(state_path, failure_threshold=2, cooldown_seconds=3600)
+            alerts, recoveries = reloaded.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test", error="Timeout")],
+                now_ts=2000,
+            )
+            self.assertEqual(len(alerts), 1)
+            self.assertEqual(alerts[0].consecutive_failures, 2)
+            self.assertEqual(recoveries, [])
+            reloaded.mark_alerts_sent(["[#A]"], now_ts=2000)
+            reloaded.save()
+
+            # 3rd failure within cooldown: suppressed.
+            reloaded = AlertStateStore(state_path, failure_threshold=2, cooldown_seconds=3600)
+            alerts, recoveries = reloaded.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test", error="Timeout")],
+                now_ts=3000,
+            )
+            self.assertEqual(alerts, [])
+            self.assertEqual(recoveries, [])
+            reloaded.save()
+
+            # 4th failure after cooldown elapsed: alerts again.
+            alerts, _ = reloaded.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test", error="Still down")],
+                now_ts=5600,
+            )
+            self.assertEqual(len(alerts), 1)
+            self.assertEqual(alerts[0].consecutive_failures, 4)
+            reloaded.mark_alerts_sent(["[#A]"], now_ts=5600)
+            reloaded.save()
+
+            # Recovery emits RecoveryCandidate and clears state once sent.
+            alerts, recoveries = reloaded.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test")],
+                now_ts=6000,
+            )
+            self.assertEqual(alerts, [])
+            self.assertEqual(
+                recoveries,
+                [RecoveryCandidate(name="[#A]", url="https://a.test", prior_failures=4)],
+            )
+            reloaded.mark_recoveries_sent(["[#A]"])
+            reloaded.save()
+            self.assertEqual(len(AlertStateStore(state_path)), 0)
+
+    def test_transient_single_failure_recovers_silently(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = Path(tmpdir) / "alert_state.json"
+            store = AlertStateStore(state_path, failure_threshold=2, cooldown_seconds=3600)
+            alerts, recoveries = store.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test", error="Flaky")],
+                now_ts=100,
+            )
+            self.assertEqual((alerts, recoveries), ([], []))
+            alerts, recoveries = store.evaluate(
+                [FeedOutcome(name="[#A]", url="https://a.test")],
+                now_ts=200,
+            )
+            self.assertEqual((alerts, recoveries), ([], []))
+            self.assertEqual(len(store), 0)
+
+    def test_format_alert_and_recovery_messages_escape_html(self) -> None:
+        alert_msg = format_alert_message(
+            [AlertCandidate(name="[#A&B]", url="https://a.test", consecutive_failures=2, error="<502> bad")],
+            now_ts=1_796_702_400,
+        )
+        self.assertIn("[#A&amp;B]", alert_msg)
+        self.assertIn("&lt;502&gt; bad", alert_msg)
+        self.assertIn("連續失敗 2 次", alert_msg)
+
+        rec_msg = format_recovery_message(
+            [RecoveryCandidate(name="[#A&B]", url="https://a.test", prior_failures=3)],
+            now_ts=1_796_702_400,
+        )
+        self.assertIn("[#A&amp;B]", rec_msg)
+        self.assertIn("先前連續失敗 3 次", rec_msg)
+
+    def test_run_feeds_once_sends_alerts_and_recovery_to_alert_notifier(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            seen_store = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            alert_store = AlertStateStore(
+                Path(tmpdir) / "alert_state.json",
+                failure_threshold=2,
+                cooldown_seconds=3600,
+            )
+            default_notifier = MagicMock()
+            default_notifier.chat_id = "public_chat"
+            alert_notifier = MagicMock()
+            alert_notifier.chat_id = "admin_chat"
+
+            feeds = [FeedSource(name="[#Test]", rss_url="https://example.com/feed.rss")]
+
+            # Cycle 1: fails -> no alert yet.
+            with patch.object(FacebookRssFetcher, "fetch_latest_posts", side_effect=FacebookFetchError("HTTP 502")):
+                run_feeds_once(
+                    feeds=feeds,
+                    store=seen_store,
+                    notifier=default_notifier,
+                    alert_store=alert_store,
+                    alert_notifier=alert_notifier,
+                    now_ts=1000,
+                )
+            alert_notifier.send_message.assert_not_called()
+
+            # Cycle 2: fails again -> alert sent to alert_notifier only.
+            with patch.object(FacebookRssFetcher, "fetch_latest_posts", side_effect=FacebookFetchError("HTTP 502")):
+                run_feeds_once(
+                    feeds=feeds,
+                    store=seen_store,
+                    notifier=default_notifier,
+                    alert_store=alert_store,
+                    alert_notifier=alert_notifier,
+                    now_ts=2000,
+                )
+            alert_notifier.send_message.assert_called_once()
+            self.assertIn("⚠️ RSS / 爬蟲異常告警", alert_notifier.send_message.call_args.args[0])
+            default_notifier.send_message.assert_not_called()
+
+            # Cycle 3: recovers -> recovery sent to alert_notifier.
+            alert_notifier.send_message.reset_mock()
+            with patch.object(FacebookRssFetcher, "fetch_latest_posts", return_value=[]):
+                run_feeds_once(
+                    feeds=feeds,
+                    store=seen_store,
+                    notifier=default_notifier,
+                    alert_store=alert_store,
+                    alert_notifier=alert_notifier,
+                    now_ts=3000,
+                )
+            alert_notifier.send_message.assert_called_once()
+            self.assertIn("✅ RSS / 爬蟲已恢復正常", alert_notifier.send_message.call_args.args[0])
 
 
 if __name__ == "__main__":

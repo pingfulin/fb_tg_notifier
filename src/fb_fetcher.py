@@ -9,6 +9,7 @@ import html
 from html.parser import HTMLParser
 import logging
 import re
+from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 
 import requests
@@ -21,6 +22,17 @@ DEFAULT_RSS_URL = (
 _TAIPEI_TZ = timezone(timedelta(hours=8))
 _INVISIBLE_CHARS_RE = re.compile(r"[\u200b\u200c\u200d\ufeff\U000e0020-\U000e007f]+")
 _MULTI_NEWLINES_RE = re.compile(r"\n{3,}")
+_ROC_OR_AD_DATE_RE = re.compile(
+    r"(?<!\d)(\d{3,4})[-/](\d{1,2})[-/](\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?(?!\d)"
+)
+_KCG_DETAIL_TIME_RE = re.compile(
+    r"資料更新時間[：:]\s*(\d{3,4}[-/]\d{1,2}[-/]\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)"
+)
+_DC_DATE_META_RE = re.compile(
+    r'<meta[^>]+(?:name=["\']DC\.Date["\'][^>]+content=["\']([^"\']+)["\']|content=["\']([^"\']+)["\'][^>]+name=["\']DC\.Date["\'])',
+    re.IGNORECASE,
+)
+_SECONDS_PER_DAY = 86400
 
 
 class FacebookFetchError(RuntimeError):
@@ -113,6 +125,9 @@ def parse_posts_from_rss(xml_bytes: bytes | str) -> list[FacebookPost]:
     except ET.ParseError as exc:
         raise FacebookFetchError(f"Invalid RSS XML payload: {exc}") from exc
 
+    if root.find("./channel") is None:
+        raise FacebookFetchError("Invalid RSS XML payload: missing <channel> element.")
+
     posts: list[FacebookPost] = []
     seen_ids: set[str] = set()
 
@@ -147,6 +162,29 @@ def parse_posts_from_rss(xml_bytes: bytes | str) -> list[FacebookPost]:
     return posts
 
 
+def _http_get(
+    session: requests.Session,
+    url: str,
+    timeout_seconds: float,
+    source_label: str,
+) -> requests.Response:
+    """Perform an HTTP GET request and wrap transport/status errors as FacebookFetchError."""
+    try:
+        response = session.get(
+            url,
+            headers={"User-Agent": "fb_tg_notifier/1.0"},
+            timeout=timeout_seconds,
+        )
+    except requests.RequestException as exc:
+        raise FacebookFetchError(f"Failed to request {source_label} {url}: {exc}") from exc
+
+    if response.status_code != 200:
+        raise FacebookFetchError(
+            f"Unexpected HTTP {response.status_code} from {source_label} {url}"
+        )
+    return response
+
+
 class FacebookRssFetcher:
     """Fetch latest public posts from a Facebook RSS feed URL."""
 
@@ -167,20 +205,278 @@ class FacebookRssFetcher:
 
     def fetch_latest_posts(self) -> list[FacebookPost]:
         """Fetch and parse posts from the configured RSS feed."""
-        try:
-            response = self._session.get(
-                self.rss_url,
-                headers={"User-Agent": "fb_tg_notifier/1.0"},
-                timeout=self.timeout_seconds,
-            )
-        except requests.RequestException as exc:
-            raise FacebookFetchError(f"Failed to request RSS {self.rss_url}: {exc}") from exc
-
-        if response.status_code != 200:
-            raise FacebookFetchError(
-                f"Unexpected HTTP {response.status_code} from RSS {self.rss_url}"
-            )
-
+        response = _http_get(self._session, self.rss_url, self.timeout_seconds, "RSS")
         posts = parse_posts_from_rss(response.content)
         logger.info("Fetched %d post(s) from RSS %s", len(posts), self.rss_url)
+        return posts
+
+
+def _parse_roc_or_ad_datetime(raw: str | None) -> tuple[int | None, str | None]:
+    """Parse an ROC (e.g. 115-12-08 09:49) or AD date/datetime string in UTC+8."""
+    if not raw or not raw.strip():
+        return None, None
+    match = _ROC_OR_AD_DATE_RE.search(raw.strip())
+    if not match:
+        return None, None
+
+    year_raw, month_raw, day_raw, hour_raw, minute_raw, second_raw = match.groups()
+    year = int(year_raw)
+    if year < 1911:
+        year += 1911
+    month = int(month_raw)
+    day = int(day_raw)
+
+    try:
+        if hour_raw is not None and minute_raw is not None:
+            hour = int(hour_raw)
+            minute = int(minute_raw)
+            second = int(second_raw) if second_raw is not None else 0
+            dt = datetime(year, month, day, hour, minute, second, tzinfo=_TAIPEI_TZ)
+            return int(dt.timestamp()), dt.strftime("%Y-%m-%d %H:%M:%S (UTC+8)")
+
+        # Date-only entries use end-of-day in UTC+8 so same-window posts are not expired early.
+        dt = datetime(year, month, day, 23, 59, 59, tzinfo=_TAIPEI_TZ)
+        return int(dt.timestamp()), f"{year:04d}-{month:02d}-{day:02d}"
+    except ValueError:
+        return None, None
+
+
+class _KcgListHTMLParser(HTMLParser):
+    """Extract notice links, titles, and ROC upload dates from KCG News.aspx tables."""
+
+    def __init__(self, base_url: str) -> None:
+        super().__init__(convert_charrefs=False)
+        self._base_url = base_url
+        self._in_tr = False
+        self._in_td = False
+        self._in_a = False
+        self._td_parts: list[str] = []
+        self._row_cells: list[str] = []
+        self._row_href: str | None = None
+        self._row_anchor_title = ""
+        self._anchor_parts: list[str] = []
+        self._seen_urls: set[str] = set()
+        self.items: list[tuple[str, str, str | None]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        lower = tag.lower()
+        if lower == "tr":
+            self._in_tr = True
+            self._in_td = False
+            self._in_a = False
+            self._row_cells = []
+            self._row_href = None
+            self._row_anchor_title = ""
+            self._anchor_parts = []
+        elif self._in_tr and lower == "td":
+            self._in_td = True
+            self._td_parts = []
+        elif self._in_td and lower == "a":
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            href = attr_map.get("href", "").strip()
+            if "news_content.aspx" in href.lower():
+                self._in_a = True
+                self._row_href = href
+                self._row_anchor_title = attr_map.get("title", "").strip()
+                self._anchor_parts = []
+
+    def handle_endtag(self, tag: str) -> None:
+        lower = tag.lower()
+        if lower == "a" and self._in_a:
+            self._in_a = False
+        elif lower == "td" and self._in_td:
+            self._row_cells.append("".join(self._td_parts).strip())
+            self._in_td = False
+        elif lower == "tr" and self._in_tr:
+            if self._row_href:
+                full_url = urljoin(self._base_url, self._row_href)
+                raw_title = "".join(self._anchor_parts).strip() or self._row_anchor_title
+                title = " ".join(raw_title.split())
+                date_str: str | None = None
+                for cell in self._row_cells:
+                    match = _ROC_OR_AD_DATE_RE.search(cell)
+                    if match:
+                        date_str = match.group(0)
+                        break
+                if title and full_url not in self._seen_urls:
+                    self._seen_urls.add(full_url)
+                    self.items.append((full_url, title, date_str))
+            self._in_tr = False
+
+    def _append_text(self, text: str) -> None:
+        if self._in_td:
+            self._td_parts.append(text)
+        if self._in_a:
+            self._anchor_parts.append(text)
+
+    def handle_data(self, data: str) -> None:
+        self._append_text(data)
+
+    def handle_entityref(self, name: str) -> None:
+        self._append_text(html.unescape(f"&{name};"))
+
+    def handle_charref(self, name: str) -> None:
+        self._append_text(html.unescape(f"&#{name};"))
+
+
+class _KcgDetailBodyHTMLParser(HTMLParser):
+    """Extract clean body text from KCG detail page's data_midlle_news_box02 block."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self._box_depth = 0
+        self._text_parser = _DescriptionHTMLParser()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        lower = tag.lower()
+        if self._box_depth > 0:
+            if lower == "div":
+                self._box_depth += 1
+            self._text_parser.handle_starttag(tag, attrs)
+            return
+        if lower == "div":
+            attr_map = {k.lower(): (v or "") for k, v in attrs}
+            if "data_midlle_news_box02" in attr_map.get("class", "").split():
+                self._box_depth = 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._box_depth <= 0:
+            return
+        if tag.lower() == "div":
+            self._box_depth -= 1
+            if self._box_depth == 0:
+                return
+        self._text_parser.handle_endtag(tag)
+
+    def handle_data(self, data: str) -> None:
+        if self._box_depth > 0:
+            self._text_parser.handle_data(data)
+
+    def handle_entityref(self, name: str) -> None:
+        if self._box_depth > 0:
+            self._text_parser.handle_entityref(name)
+
+    def handle_charref(self, name: str) -> None:
+        if self._box_depth > 0:
+            self._text_parser.handle_charref(name)
+
+    def get_text(self) -> str:
+        self._text_parser.close()
+        return self._text_parser.get_text()
+
+
+def parse_kcg_list_items(html_text: str, base_url: str) -> list[tuple[str, str, str | None]]:
+    """Parse (url, title, raw_date) entries from a KCG News.aspx HTML list page."""
+    parser = _KcgListHTMLParser(base_url=base_url)
+    parser.feed(html_text)
+    parser.close()
+    return parser.items
+
+
+def parse_kcg_detail_page(
+    html_text: str,
+    fallback_title: str,
+    fallback_date: str | None = None,
+) -> tuple[str, int | None, str | None]:
+    """Extract combined text and exact timestamp from a KCG News_Content.aspx page."""
+    creation_time: int | None = None
+    published_at: str | None = None
+
+    time_match = _KCG_DETAIL_TIME_RE.search(html_text)
+    if time_match:
+        creation_time, published_at = _parse_roc_or_ad_datetime(time_match.group(1))
+
+    if creation_time is None:
+        meta_match = _DC_DATE_META_RE.search(html_text)
+        if meta_match:
+            raw_meta = meta_match.group(1) or meta_match.group(2)
+            creation_time, published_at = _parse_roc_or_ad_datetime(raw_meta)
+
+    if creation_time is None and fallback_date:
+        creation_time, published_at = _parse_roc_or_ad_datetime(fallback_date)
+
+    body_parser = _KcgDetailBodyHTMLParser()
+    body_parser.feed(html_text)
+    body_parser.close()
+    body_text = body_parser.get_text()
+
+    clean_title = fallback_title.strip()
+    if body_text and body_text != clean_title and not body_text.startswith(clean_title):
+        combined_text = f"{clean_title}\n{body_text}" if clean_title else body_text
+    else:
+        combined_text = body_text or clean_title
+
+    return combined_text, creation_time, published_at
+
+
+class KcgHtmlFetcher:
+    """Fetch latest announcements directly from a Kaohsiung City Gov News.aspx page."""
+
+    def __init__(
+        self,
+        list_url: str,
+        timeout_seconds: float = 20.0,
+        session: requests.Session | None = None,
+        detail_max_age_days: float = 7.0,
+    ) -> None:
+        if not list_url or not list_url.strip():
+            raise ValueError("list_url must be non-empty.")
+        if timeout_seconds <= 0:
+            raise ValueError("timeout_seconds must be positive.")
+
+        self.list_url = list_url.strip()
+        self.timeout_seconds = timeout_seconds
+        self.detail_max_age_days = detail_max_age_days
+        self._session = session or requests.Session()
+
+    def _get_html(self, url: str) -> str:
+        response = _http_get(self._session, url, self.timeout_seconds, "KCG page")
+        return response.content.decode("utf-8", errors="replace")
+
+    def fetch_latest_posts(self, now_ts: float | None = None) -> list[FacebookPost]:
+        """Fetch list entries and enrich recent items with detail-page timestamps and bodies."""
+        list_html = self._get_html(self.list_url)
+        entries = parse_kcg_list_items(list_html, base_url=self.list_url)
+        if not entries:
+            raise FacebookFetchError(
+                f"Parsed 0 items from KCG list {self.list_url}; HTML layout may have changed."
+            )
+        reference_ts = datetime.now(timezone.utc).timestamp() if now_ts is None else now_ts
+
+        posts: list[FacebookPost] = []
+        for url, title, raw_date in entries:
+            creation_time, published_at = _parse_roc_or_ad_datetime(raw_date)
+            text = title
+
+            should_fetch_detail = (
+                creation_time is None
+                or self.detail_max_age_days <= 0
+                or (reference_ts - creation_time) <= (self.detail_max_age_days * _SECONDS_PER_DAY)
+            )
+            if should_fetch_detail:
+                try:
+                    detail_html = self._get_html(url)
+                    text, detail_ct, detail_pub = parse_kcg_detail_page(
+                        detail_html,
+                        fallback_title=title,
+                        fallback_date=raw_date,
+                    )
+                    if detail_ct is not None:
+                        creation_time = detail_ct
+                        published_at = detail_pub
+                except FacebookFetchError as exc:
+                    logger.warning("Failed to fetch KCG detail %s (%s); using list summary.", url, exc)
+
+            posts.append(
+                FacebookPost(
+                    post_id=url,
+                    url=url,
+                    text=text,
+                    creation_time=creation_time,
+                    published_at=published_at,
+                )
+            )
+
+        posts.sort(key=lambda p: p.creation_time or 0)
+        logger.info("Fetched %d post(s) from KCG list %s", len(posts), self.list_url)
         return posts

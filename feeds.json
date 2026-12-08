@@ -21,32 +21,36 @@
   },
   {
     "name": "[#博訓中心首頁]",
-    "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1r7RDuCSw3m6.rss",
+    "type": "kcg_html",
+    "url": "https://poai.kcg.gov.tw/News.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC",
     "enabled": true
   },
   {
     "name": "[#勞工局首頁]",
-    "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1r7R7r0gBFwQ.rss",
+    "type": "kcg_html",
+    "url": "https://labor.kcg.gov.tw/News.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237",
     "enabled": true
   },
   {
     "name": "[#訓就中心首頁]",
-    "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1r7R22FC5COI.rss",
+    "type": "kcg_html",
+    "url": "https://ktec.kcg.gov.tw/News.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2",
     "enabled": true
   },
   {
     "name": "[#勞檢處首頁]",
-    "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1r7Qm034R46k.rss",
+    "type": "kcg_html",
+    "url": "https://klsio.kcg.gov.tw/News.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954",
     "enabled": true
   },
   {
     "name": "[#職安署新聞稿]",
-    "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1oVSaTAoBC0J.rss",
+    "rss_url": "https://www.osha.gov.tw/48110/48417/48419/RssList",
     "enabled": true
   },
   {
     "name": "[#勞動部新聞稿]",
-    "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1nj9ZXDX9Ej4.rss",
+    "rss_url": "https://www.mol.gov.tw/1607/1632/1633/RssList",
     "enabled": true
   }
 ]

@@ -65,6 +65,33 @@ def normalize_post_key(
     raise ValueError("Either post_id or post_url must be provided and non-empty.")
 
 
+def atomic_write_json(file_path: Path, payload: dict[str, Any]) -> None:
+    """Atomically write a JSON dictionary to disk."""
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=file_path.parent,
+            prefix=f".{file_path.stem}.",
+            suffix=".tmp",
+            delete=False,
+        ) as tmp_file:
+            tmp_path = tmp_file.name
+            json.dump(payload, tmp_file, ensure_ascii=False, indent=2)
+            tmp_file.write("\n")
+            tmp_file.flush()
+            os.fsync(tmp_file.fileno())
+        os.replace(tmp_path, file_path)
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+
 class SeenPostsStore:
     """Persistent store for tracking already-notified Facebook posts."""
 
@@ -197,33 +224,11 @@ class SeenPostsStore:
 
     def save(self) -> None:
         """Atomically persist seen posts to disk."""
-        self.file_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "version": self.SCHEMA_VERSION,
             "seen": self._seen,
         }
-        tmp_path: str | None = None
-        try:
-            with tempfile.NamedTemporaryFile(
-                mode="w",
-                encoding="utf-8",
-                dir=self.file_path.parent,
-                prefix=f".{self.file_path.stem}.",
-                suffix=".tmp",
-                delete=False,
-            ) as tmp_file:
-                tmp_path = tmp_file.name
-                json.dump(payload, tmp_file, ensure_ascii=False, indent=2)
-                tmp_file.write("\n")
-                tmp_file.flush()
-                os.fsync(tmp_file.fileno())
-            os.replace(tmp_path, self.file_path)
-        finally:
-            if tmp_path and os.path.exists(tmp_path):
-                try:
-                    os.unlink(tmp_path)
-                except OSError:
-                    pass
+        atomic_write_json(self.file_path, payload)
 
     def __len__(self) -> int:
         return len(self._seen)

@@ -42,16 +42,18 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
-      - name: Restore seen_posts.json from state branch
+      - name: Restore state files from state branch
         run: |
           if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
             git fetch --depth=1 origin state:refs/remotes/origin/state
-            if git cat-file -e origin/state:seen_posts.json 2>/dev/null; then
-              git show origin/state:seen_posts.json > seen_posts.json
-              echo "Restored seen_posts.json from origin/state."
-            else
-              echo "origin/state exists without seen_posts.json; starting fresh."
-            fi
+            for state_file in seen_posts.json alert_state.json; do
+              if git cat-file -e "origin/state:${state_file}" 2>/dev/null; then
+                git show "origin/state:${state_file}" > "${state_file}"
+                echo "Restored ${state_file} from origin/state."
+              else
+                echo "origin/state exists without ${state_file}; starting fresh."
+              fi
+            done
           else
             echo "No origin/state branch yet; starting fresh."
           fi
@@ -67,6 +69,10 @@ jobs:
           REQUEST_TIMEOUT_SECONDS: "15"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
+          ALERT_STATE_FILE: alert_state.json
+          ALERT_FAILURE_THRESHOLD: "2"
+          ALERT_COOLDOWN_SECONDS: "21600"
         run: |
           MODE="${{ inputs.mode || 'once' }}"
           case "$MODE" in
@@ -85,16 +91,22 @@ jobs:
               ;;
           esac
 
-      - name: Persist seen_posts.json to state branch
+      - name: Persist state files to state branch
         if: ${{ !cancelled() && steps.notifier.conclusion != 'skipped' && inputs.mode != 'dry-run' }}
         run: |
-          if [ ! -f seen_posts.json ]; then
-            echo "No seen_posts.json found; skipping state push."
+          has_state=false
+          for state_file in seen_posts.json alert_state.json; do
+            if [ -f "${state_file}" ]; then
+              cp "${state_file}" "/tmp/${state_file}"
+              rm -f "${state_file}"
+              has_state=true
+            fi
+          done
+
+          if [ "${has_state}" != "true" ]; then
+            echo "No state files found; skipping state push."
             exit 0
           fi
-
-          cp seen_posts.json /tmp/seen_posts.json
-          rm -f seen_posts.json
 
           if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
             git fetch --depth=1 origin state:refs/remotes/origin/state
@@ -104,14 +116,39 @@ jobs:
             git rm -rf --quiet . || true
           fi
 
-          cp /tmp/seen_posts.json seen_posts.json
+          for state_file in seen_posts.json alert_state.json; do
+            if [ -f "/tmp/${state_file}" ]; then
+              cp "/tmp/${state_file}" "${state_file}"
+              git add -f "${state_file}"
+            fi
+          done
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f seen_posts.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update seen_posts.json"
+            git commit -m "chore: update notifier state"
             git push origin HEAD:refs/heads/state
           else
-            echo "seen_posts.json unchanged; skipping push."
+            echo "State files unchanged; skipping push."
           fi
+
+      - name: Notify workflow failure on Telegram
+        if: ${{ failure() && steps.notifier.outputs.alert_handled != 'true' && inputs.mode != 'dry-run' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
+        run: |
+          TARGET_CHAT_ID="${ALERT_CHAT_ID:-$TELEGRAM_CHAT_ID}"
+          if [ -z "${TELEGRAM_BOT_TOKEN}" ] || [ -z "${TARGET_CHAT_ID}" ]; then
+            echo "Missing Telegram credentials for workflow failure alert."
+            exit 0
+          fi
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          MSG="<b>🚨 GitHub Actions 執行異常</b>"$'\n'"Workflow: <code>${GITHUB_WORKFLOW}</code> 執行失敗（可能為環境、設定或程式未預期中斷）。"$'\n'"🔗 <a href=\"${RUN_URL}\">查看執行紀錄</a>"
+          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TARGET_CHAT_ID}" \
+            --data-urlencode "parse_mode=HTML" \
+            --data-urlencode "disable_web_page_preview=true" \
+            --data-urlencode "text=${MSG}" >/dev/null

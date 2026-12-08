@@ -15,8 +15,21 @@ import time
 from dotenv import load_dotenv
 import requests
 
+from src.alerts import (
+    AlertStateStore,
+    DEFAULT_COOLDOWN_SECONDS,
+    DEFAULT_FAILURE_THRESHOLD,
+    FeedOutcome,
+    format_alert_message,
+    format_recovery_message,
+)
 from src.dedup import SeenPostsStore
-from src.fb_fetcher import DEFAULT_RSS_URL, FacebookFetchError, FacebookRssFetcher
+from src.fb_fetcher import (
+    DEFAULT_RSS_URL,
+    FacebookFetchError,
+    FacebookRssFetcher,
+    KcgHtmlFetcher,
+)
 from src.telegram_notifier import (
     DEFAULT_EXCERPT_MAX_CHARS,
     TelegramNotificationError,
@@ -44,14 +57,18 @@ def is_post_expired(
     return (reference_ts - creation_time) >= (max_age_days * SECONDS_PER_DAY)
 
 
+VALID_SOURCE_TYPES = frozenset({"rss", "kcg_html"})
+
+
 @dataclass(frozen=True)
 class FeedSource:
-    """Single RSS feed source monitored by the notifier."""
+    """Single feed or web-list source monitored by the notifier."""
 
     name: str
     rss_url: str
     enabled: bool = True
     chat_id: str | None = None
+    source_type: str = "rss"
 
 
 def load_feeds_from_file(path: Path) -> list[FeedSource]:
@@ -71,10 +88,18 @@ def load_feeds_from_file(path: Path) -> list[FeedSource]:
             raise ValueError(f"Feed entry #{index + 1} in {path} must be a JSON object.")
 
         name = str(entry.get("name", "")).strip()
-        rss_url = str(entry.get("rss_url", "")).strip()
+        raw_url = entry.get("url") if entry.get("url") is not None else entry.get("rss_url")
+        rss_url = str(raw_url or "").strip()
         if not name or not rss_url:
             raise ValueError(
-                f"Feed entry #{index + 1} in {path} must define non-empty 'name' and 'rss_url'."
+                f"Feed entry #{index + 1} in {path} must define non-empty 'name' and 'url'/'rss_url'."
+            )
+
+        raw_type = entry.get("type", "rss")
+        source_type = str(raw_type if raw_type is not None else "rss").strip().lower() or "rss"
+        if source_type not in VALID_SOURCE_TYPES:
+            raise ValueError(
+                f"Feed entry #{index + 1} in {path} has unsupported 'type': {source_type!r}."
             )
 
         raw_enabled = entry.get("enabled", True)
@@ -94,6 +119,7 @@ def load_feeds_from_file(path: Path) -> list[FeedSource]:
                 rss_url=rss_url,
                 enabled=raw_enabled,
                 chat_id=chat_id,
+                source_type=source_type,
             )
         )
 
@@ -115,6 +141,10 @@ class AppConfig:
     max_post_age_days: float
     telegram_bot_token: str
     telegram_chat_id: str
+    alert_chat_id: str
+    alert_state_file: Path
+    alert_failure_threshold: int
+    alert_cooldown_seconds: int
     request_timeout_seconds: float
 
     @classmethod
@@ -149,6 +179,7 @@ class AppConfig:
 
         tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
         tg_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+        alert_chat_id = os.getenv("ALERT_CHAT_ID", "").strip()
 
         if require_notify_secrets:
             missing: list[str] = []
@@ -164,6 +195,19 @@ class AppConfig:
 
         seen_raw = Path(os.getenv("SEEN_POSTS_FILE", "seen_posts.json").strip())
         seen_path = seen_raw if seen_raw.is_absolute() else PROJECT_ROOT / seen_raw
+        alert_raw = Path(os.getenv("ALERT_STATE_FILE", "alert_state.json").strip())
+        alert_path = alert_raw if alert_raw.is_absolute() else PROJECT_ROOT / alert_raw
+        alert_failure_threshold = _get_int(
+            "ALERT_FAILURE_THRESHOLD", DEFAULT_FAILURE_THRESHOLD
+        )
+        if alert_failure_threshold < 1:
+            raise ValueError("ALERT_FAILURE_THRESHOLD must be at least 1.")
+        alert_cooldown_seconds = _get_int(
+            "ALERT_COOLDOWN_SECONDS", DEFAULT_COOLDOWN_SECONDS
+        )
+        if alert_cooldown_seconds < 0:
+            raise ValueError("ALERT_COOLDOWN_SECONDS must be non-negative.")
+
         excerpt_max_chars = _get_int("EXCERPT_MAX_CHARS", DEFAULT_EXCERPT_MAX_CHARS)
         if excerpt_max_chars <= 0:
             raise ValueError("EXCERPT_MAX_CHARS must be a positive integer.")
@@ -183,6 +227,10 @@ class AppConfig:
             max_post_age_days=max_post_age_days,
             telegram_bot_token=tg_token,
             telegram_chat_id=tg_chat_id,
+            alert_chat_id=alert_chat_id or tg_chat_id,
+            alert_state_file=alert_path,
+            alert_failure_threshold=alert_failure_threshold,
+            alert_cooldown_seconds=alert_cooldown_seconds,
             request_timeout_seconds=_get_float("REQUEST_TIMEOUT_SECONDS", 15.0),
         )
 
@@ -295,6 +343,66 @@ def run_once(
     return notified_count
 
 
+def build_fetcher(
+    feed: FeedSource,
+    timeout_seconds: float,
+    session: requests.Session,
+) -> FacebookRssFetcher | KcgHtmlFetcher:
+    """Instantiate the appropriate fetcher for a configured feed source."""
+    if feed.source_type == "kcg_html":
+        return KcgHtmlFetcher(
+            list_url=feed.rss_url,
+            timeout_seconds=timeout_seconds,
+            session=session,
+        )
+    if feed.source_type == "rss":
+        return FacebookRssFetcher(
+            rss_url=feed.rss_url,
+            timeout_seconds=timeout_seconds,
+            session=session,
+        )
+    raise ValueError(f"Unsupported feed source_type: {feed.source_type!r}")
+
+
+def _handle_cycle_alerts(
+    outcomes: Sequence[FeedOutcome],
+    alert_store: AlertStateStore,
+    alert_notifier: TelegramNotifier | None,
+    now_ts: float | None = None,
+) -> None:
+    alerts, recoveries = alert_store.evaluate(outcomes, now_ts=now_ts)
+    dispatch_ok = True
+
+    if alerts and alert_notifier is not None:
+        try:
+            alert_notifier.send_message(
+                format_alert_message(alerts, now_ts=now_ts),
+                parse_mode="HTML",
+                disable_web_page_preview=True,
+            )
+            alert_store.mark_alerts_sent([a.name for a in alerts], now_ts=now_ts)
+            logger.info("Sent Telegram alert for %d failing feed(s).", len(alerts))
+        except TelegramNotificationError as exc:
+            dispatch_ok = False
+            logger.error("Failed to send Telegram alert message: %s", exc)
+
+    if recoveries and alert_notifier is not None:
+        try:
+            alert_notifier.send_message(
+                format_recovery_message(recoveries, now_ts=now_ts),
+                parse_mode="HTML",
+                disable_web_page_preview=True,
+            )
+            alert_store.mark_recoveries_sent([r.name for r in recoveries])
+            logger.info("Sent Telegram recovery notice for %d feed(s).", len(recoveries))
+        except TelegramNotificationError as exc:
+            dispatch_ok = False
+            logger.error("Failed to send Telegram recovery message: %s", exc)
+
+    alert_store.last_dispatch_ok = dispatch_ok
+    alert_store.save()
+
+
 def run_feeds_once(
     feeds: Sequence[FeedSource],
     store: SeenPostsStore,
@@ -307,6 +415,8 @@ def run_feeds_once(
     seed_only: bool = False,
     http_session: requests.Session | None = None,
     notifier_factory: Callable[[str], TelegramNotifier] | None = None,
+    alert_store: AlertStateStore | None = None,
+    alert_notifier: TelegramNotifier | None = None,
 ) -> tuple[int, int]:
     """Process all enabled feeds once, isolating errors per feed."""
     enabled_feeds = [feed for feed in feeds if feed.enabled]
@@ -322,6 +432,7 @@ def run_feeds_once(
 
     total_processed = 0
     failure_count = 0
+    outcomes: list[FeedOutcome] = []
     try:
         for feed in enabled_feeds:
             feed_notifier = notifier
@@ -331,8 +442,8 @@ def run_feeds_once(
                     feed_notifier = notifier_factory(feed.chat_id)
                     notifiers_by_chat[feed.chat_id] = feed_notifier
 
-            fetcher = FacebookRssFetcher(
-                rss_url=feed.rss_url,
+            fetcher = build_fetcher(
+                feed=feed,
                 timeout_seconds=timeout_seconds,
                 session=session,
             )
@@ -349,12 +460,23 @@ def run_feeds_once(
                     seed_only=seed_only,
                 )
                 total_processed += count
+                outcomes.append(FeedOutcome(name=feed.name, url=feed.rss_url))
             except (FacebookFetchError, TelegramNotificationError) as exc:
                 failure_count += 1
                 logger.error("Feed [%s] (%s) failed: %s", feed.name, feed.rss_url, exc)
-            except Exception:
+                outcomes.append(FeedOutcome(name=feed.name, url=feed.rss_url, error=str(exc)))
+            except Exception as exc:
                 failure_count += 1
                 logger.exception("Unexpected error on feed [%s] (%s).", feed.name, feed.rss_url)
+                outcomes.append(FeedOutcome(name=feed.name, url=feed.rss_url, error=str(exc)))
+
+        if not (dry_run or seed_only) and alert_store is not None:
+            _handle_cycle_alerts(
+                outcomes=outcomes,
+                alert_store=alert_store,
+                alert_notifier=alert_notifier or notifier,
+                now_ts=now_ts,
+            )
     finally:
         if own_session:
             session.close()
@@ -395,6 +517,17 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _write_github_output(name: str, value: str) -> None:
+    output_path = os.getenv("GITHUB_OUTPUT", "").strip()
+    if not output_path:
+        return
+    try:
+        with open(output_path, "a", encoding="utf-8") as handle:
+            handle.write(f"{name}={value}\n")
+    except OSError as exc:
+        logger.warning("Failed to write GITHUB_OUTPUT (%s): %s", output_path, exc)
+
+
 def _configure_logging() -> None:
     """Log to both console and a rotating file under logs/ for background runs."""
     log_dir = PROJECT_ROOT / "logs"
@@ -423,11 +556,12 @@ def main() -> int:
         enabled_feeds = [f for f in config.feeds if f.enabled]
         failures = 0
         with requests.Session() as session:
+            fetch_timeout = max(config.request_timeout_seconds, 20.0)
             for feed in enabled_feeds:
                 print(f"=== {feed.name} ({feed.rss_url}) ===")
-                fetcher = FacebookRssFetcher(
-                    rss_url=feed.rss_url,
-                    timeout_seconds=max(config.request_timeout_seconds, 20.0),
+                fetcher = build_fetcher(
+                    feed=feed,
+                    timeout_seconds=fetch_timeout,
                     session=session,
                 )
                 try:
@@ -453,6 +587,15 @@ def main() -> int:
         file_path=config.seen_posts_file,
         max_entries=config.seen_posts_max_entries,
     )
+    alert_store = (
+        None
+        if skip_notify
+        else AlertStateStore(
+            file_path=config.alert_state_file,
+            failure_threshold=config.alert_failure_threshold,
+            cooldown_seconds=config.alert_cooldown_seconds,
+        )
+    )
     fetch_timeout = max(config.request_timeout_seconds, 20.0)
 
     with requests.Session() as session:
@@ -475,6 +618,16 @@ def main() -> int:
                 session=session,
             )
 
+        alert_notifier = (
+            None
+            if skip_notify or not (config.telegram_bot_token and config.alert_chat_id)
+            else (
+                notifier
+                if notifier is not None and config.alert_chat_id == notifier.chat_id
+                else _make_notifier(config.alert_chat_id)
+            )
+        )
+
         if args.once or args.dry_run or args.init_seen:
             processed, failures = run_feeds_once(
                 feeds=config.feeds,
@@ -487,7 +640,11 @@ def main() -> int:
                 seed_only=args.init_seen,
                 http_session=session,
                 notifier_factory=_make_notifier,
+                alert_store=alert_store,
+                alert_notifier=alert_notifier,
             )
+            if args.once and alert_store is not None and alert_store.last_dispatch_ok:
+                _write_github_output("alert_handled", "true")
             if args.init_seen:
                 print(f"Seeded {processed} unseen item(s) across configured feeds.")
             return 1 if failures else 0
@@ -510,6 +667,8 @@ def main() -> int:
                 seed_only=False,
                 http_session=session,
                 notifier_factory=_make_notifier,
+                alert_store=alert_store,
+                alert_notifier=alert_notifier,
             )
             if failures:
                 logger.warning("Cycle completed with %d feed failure(s).", failures)
