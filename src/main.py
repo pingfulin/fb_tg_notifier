@@ -410,7 +410,7 @@ def run_feeds_once(
     excerpt_max_chars: int = DEFAULT_EXCERPT_MAX_CHARS,
     max_post_age_days: float | None = DEFAULT_MAX_POST_AGE_DAYS,
     now_ts: float | None = None,
-    timeout_seconds: float = 20.0,
+    timeout_seconds: float = 30.0,
     dry_run: bool = False,
     seed_only: bool = False,
     http_session: requests.Session | None = None,
@@ -556,7 +556,7 @@ def main() -> int:
         enabled_feeds = [f for f in config.feeds if f.enabled]
         failures = 0
         with requests.Session() as session:
-            fetch_timeout = max(config.request_timeout_seconds, 20.0)
+            fetch_timeout = max(config.request_timeout_seconds, 30.0)
             for feed in enabled_feeds:
                 print(f"=== {feed.name} ({feed.rss_url}) ===")
                 fetcher = build_fetcher(
@@ -596,7 +596,7 @@ def main() -> int:
             cooldown_seconds=config.alert_cooldown_seconds,
         )
     )
-    fetch_timeout = max(config.request_timeout_seconds, 20.0)
+    fetch_timeout = max(config.request_timeout_seconds, 30.0)
 
     with requests.Session() as session:
         notifier = (

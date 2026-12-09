@@ -236,14 +236,51 @@ class TestFacebookFetcher(unittest.TestCase):
         resp.status_code = 502
         session.get.return_value = resp
 
-        fetcher = FacebookRssFetcher(rss_url="https://fetchrss.com/rss/test.xml", session=session)
+        fetcher = FacebookRssFetcher(
+            rss_url="https://fetchrss.com/rss/test.xml",
+            session=session,
+            retry_delay_seconds=0,
+        )
         with self.assertRaises(FacebookFetchError):
             fetcher.fetch_latest_posts()
+        self.assertEqual(session.get.call_count, 3)
 
         resp.status_code = 200
         resp.content = b"<not-valid-xml"
         with self.assertRaises(FacebookFetchError):
             fetcher.fetch_latest_posts()
+
+    def test_fetcher_retries_on_timeout_and_5xx_but_not_404(self) -> None:
+        session = MagicMock(spec=requests.Session)
+        ok_resp = MagicMock(spec=requests.Response)
+        ok_resp.status_code = 200
+        ok_resp.content = b"<rss><channel></channel></rss>"
+
+        bad_502 = MagicMock(spec=requests.Response)
+        bad_502.status_code = 502
+
+        session.get.side_effect = [
+            requests.ReadTimeout("timed out"),
+            bad_502,
+            ok_resp,
+        ]
+        fetcher = FacebookRssFetcher(
+            rss_url="https://fetchrss.com/rss/test.xml",
+            session=session,
+            max_retries=3,
+            retry_delay_seconds=0,
+        )
+        self.assertEqual(fetcher.fetch_latest_posts(), [])
+        self.assertEqual(session.get.call_count, 3)
+
+        session.get.reset_mock()
+        not_found = MagicMock(spec=requests.Response)
+        not_found.status_code = 404
+        session.get.side_effect = None
+        session.get.return_value = not_found
+        with self.assertRaises(FacebookFetchError):
+            fetcher.fetch_latest_posts()
+        self.assertEqual(session.get.call_count, 1)
 
     def test_parse_kcg_list_and_detail_pages(self) -> None:
         list_html = """
@@ -328,7 +365,12 @@ class TestFacebookFetcher(unittest.TestCase):
         session = MagicMock(spec=requests.Session)
         session.get.side_effect = fake_get
 
-        fetcher = KcgHtmlFetcher(list_url=list_url, session=session, detail_max_age_days=7.0)
+        fetcher = KcgHtmlFetcher(
+            list_url=list_url,
+            session=session,
+            detail_max_age_days=7.0,
+            retry_delay_seconds=0,
+        )
         # Fix now_ts at 2026-12-08 12:00:00 UTC+8 (epoch 1796702400)
         posts = fetcher.fetch_latest_posts(now_ts=1796702400)
 

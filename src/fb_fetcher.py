@@ -9,6 +9,7 @@ import html
 from html.parser import HTMLParser
 import logging
 import re
+import time
 from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 
@@ -167,22 +168,52 @@ def _http_get(
     url: str,
     timeout_seconds: float,
     source_label: str,
+    max_retries: int = 3,
+    retry_delay_seconds: float = 2.0,
 ) -> requests.Response:
-    """Perform an HTTP GET request and wrap transport/status errors as FacebookFetchError."""
-    try:
-        response = session.get(
-            url,
-            headers={"User-Agent": "fb_tg_notifier/1.0"},
-            timeout=timeout_seconds,
-        )
-    except requests.RequestException as exc:
-        raise FacebookFetchError(f"Failed to request {source_label} {url}: {exc}") from exc
+    """Perform an HTTP GET request with bounded retries on transient errors."""
+    last_error = ""
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = session.get(
+                url,
+                headers={"User-Agent": "fb_tg_notifier/1.0"},
+                timeout=timeout_seconds,
+            )
+        except requests.RequestException as exc:
+            last_error = f"Failed to request {source_label} {url}: {exc}"
+            logger.warning(
+                "%s request error (attempt %d/%d) for %s: %s",
+                source_label,
+                attempt,
+                max_retries,
+                url,
+                exc,
+            )
+            if attempt < max_retries and retry_delay_seconds > 0:
+                time.sleep(retry_delay_seconds * attempt)
+            continue
 
-    if response.status_code != 200:
-        raise FacebookFetchError(
-            f"Unexpected HTTP {response.status_code} from {source_label} {url}"
-        )
-    return response
+        if response.status_code == 200:
+            return response
+
+        last_error = f"Unexpected HTTP {response.status_code} from {source_label} {url}"
+        if (response.status_code == 429 or response.status_code >= 500) and attempt < max_retries:
+            logger.warning(
+                "%s returned HTTP %d (attempt %d/%d) for %s; retrying.",
+                source_label,
+                response.status_code,
+                attempt,
+                max_retries,
+                url,
+            )
+            if retry_delay_seconds > 0:
+                time.sleep(retry_delay_seconds * attempt)
+            continue
+
+        raise FacebookFetchError(last_error)
+
+    raise FacebookFetchError(last_error)
 
 
 class FacebookRssFetcher:
@@ -191,21 +222,34 @@ class FacebookRssFetcher:
     def __init__(
         self,
         rss_url: str = DEFAULT_RSS_URL,
-        timeout_seconds: float = 20.0,
+        timeout_seconds: float = 30.0,
         session: requests.Session | None = None,
+        max_retries: int = 3,
+        retry_delay_seconds: float = 2.0,
     ) -> None:
         if not rss_url or not rss_url.strip():
             raise ValueError("FB_RSS_URL must be non-empty.")
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive.")
+        if max_retries < 1:
+            raise ValueError("max_retries must be at least 1.")
 
         self.rss_url = rss_url.strip()
         self.timeout_seconds = timeout_seconds
+        self.max_retries = max_retries
+        self.retry_delay_seconds = retry_delay_seconds
         self._session = session or requests.Session()
 
     def fetch_latest_posts(self) -> list[FacebookPost]:
         """Fetch and parse posts from the configured RSS feed."""
-        response = _http_get(self._session, self.rss_url, self.timeout_seconds, "RSS")
+        response = _http_get(
+            self._session,
+            self.rss_url,
+            self.timeout_seconds,
+            "RSS",
+            max_retries=self.max_retries,
+            retry_delay_seconds=self.retry_delay_seconds,
+        )
         posts = parse_posts_from_rss(response.content)
         logger.info("Fetched %d post(s) from RSS %s", len(posts), self.rss_url)
         return posts
@@ -415,22 +459,35 @@ class KcgHtmlFetcher:
     def __init__(
         self,
         list_url: str,
-        timeout_seconds: float = 20.0,
+        timeout_seconds: float = 30.0,
         session: requests.Session | None = None,
         detail_max_age_days: float = 7.0,
+        max_retries: int = 3,
+        retry_delay_seconds: float = 2.0,
     ) -> None:
         if not list_url or not list_url.strip():
             raise ValueError("list_url must be non-empty.")
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive.")
+        if max_retries < 1:
+            raise ValueError("max_retries must be at least 1.")
 
         self.list_url = list_url.strip()
         self.timeout_seconds = timeout_seconds
         self.detail_max_age_days = detail_max_age_days
+        self.max_retries = max_retries
+        self.retry_delay_seconds = retry_delay_seconds
         self._session = session or requests.Session()
 
     def _get_html(self, url: str) -> str:
-        response = _http_get(self._session, url, self.timeout_seconds, "KCG page")
+        response = _http_get(
+            self._session,
+            url,
+            self.timeout_seconds,
+            "KCG page",
+            max_retries=self.max_retries,
+            retry_delay_seconds=self.retry_delay_seconds,
+        )
         return response.content.decode("utf-8", errors="replace")
 
     def fetch_latest_posts(self, now_ts: float | None = None) -> list[FacebookPost]:
