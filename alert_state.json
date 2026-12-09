@@ -1,21 +1,4 @@
 {
   "version": 1,
-  "feeds": {
-    "[#訓就中心首頁]": {
-      "url": "https://ktec.kcg.gov.tw/News.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2",
-      "consecutive_failures": 1,
-      "alerted": false,
-      "last_alert_at": null,
-      "last_error": "Failed to request KCG page https://ktec.kcg.gov.tw/News.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2: HTTPSConnectionPool(host='ktec.kcg.gov.tw', port=443): Read timed out. (read timeout=20.0)",
-      "last_failure_at": 1796798524.136198
-    },
-    "[#勞檢處首頁]": {
-      "url": "https://klsio.kcg.gov.tw/News.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954",
-      "consecutive_failures": 1,
-      "alerted": false,
-      "last_alert_at": null,
-      "last_error": "Failed to request KCG page https://klsio.kcg.gov.tw/News.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954: HTTPSConnectionPool(host='klsio.kcg.gov.tw', port=443): Read timed out. (read timeout=20.0)",
-      "last_failure_at": 1796798524.136198
-    }
-  }
+  "feeds": {}
 }
