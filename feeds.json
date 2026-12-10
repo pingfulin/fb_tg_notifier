@@ -2,22 +2,22 @@
   {
     "name": "[#KCG臉書]",
     "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1okM66FCsDUw.rss",
-    "enabled": true
+    "enabled": false
   },
   {
     "name": "[#訓就中心臉書]",
     "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1vEMRV8FPBpS.rss",
-    "enabled": true
+    "enabled": false
   },
   {
     "name": "[#勞博館臉書]",
     "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1tLZGXCSPCuY.rss",
-    "enabled": true
+    "enabled": false
   },
   {
     "name": "[#勞工局臉書]",
     "rss_url": "https://fetchrss.com/feed/1m0Dpt4oUETq1m0ECX6YP7m6.rss",
-    "enabled": true
+    "enabled": false
   },
   {
     "name": "[#博訓中心首頁]",
