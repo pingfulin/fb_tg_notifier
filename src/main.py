@@ -69,6 +69,7 @@ class FeedSource:
     enabled: bool = True
     chat_id: str | None = None
     source_type: str = "rss"
+    pubdate_tz_offset_hours: int | None = None
 
 
 def load_feeds_from_file(path: Path) -> list[FeedSource]:
@@ -113,6 +114,19 @@ def load_feeds_from_file(path: Path) -> list[FeedSource]:
         if chat_id == "":
             chat_id = None
 
+        raw_offset = entry.get("pubdate_tz_offset_hours")
+        pubdate_tz_offset_hours: int | None = None
+        if raw_offset is not None:
+            if isinstance(raw_offset, bool) or not isinstance(raw_offset, int):
+                raise ValueError(
+                    f"Feed entry #{index + 1} in {path} has non-integer 'pubdate_tz_offset_hours' value."
+                )
+            if not (-23 <= raw_offset <= 23):
+                raise ValueError(
+                    f"Feed entry #{index + 1} in {path} has out-of-range 'pubdate_tz_offset_hours': {raw_offset}."
+                )
+            pubdate_tz_offset_hours = raw_offset
+
         feeds.append(
             FeedSource(
                 name=name,
@@ -120,6 +134,7 @@ def load_feeds_from_file(path: Path) -> list[FeedSource]:
                 enabled=raw_enabled,
                 chat_id=chat_id,
                 source_type=source_type,
+                pubdate_tz_offset_hours=pubdate_tz_offset_hours,
             )
         )
 
@@ -360,6 +375,7 @@ def build_fetcher(
             rss_url=feed.rss_url,
             timeout_seconds=timeout_seconds,
             session=session,
+            pubdate_tz_offset_hours=feed.pubdate_tz_offset_hours,
         )
     raise ValueError(f"Unsupported feed source_type: {feed.source_type!r}")
 

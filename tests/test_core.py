@@ -226,6 +226,28 @@ class TestFacebookFetcher(unittest.TestCase):
         self.assertEqual(posts[1].text, "較新貼文 & 資訊\n第二行")
         self.assertEqual(posts[1].published_at, "2026-11-30 15:30:00 (UTC+8)")
 
+    def test_parse_posts_from_rss_respects_pubdate_tz_offset_override(self) -> None:
+        rss_xml = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <item>
+      <title>職安署測試</title>
+      <link>https://www.osha.gov.tw/48110/48417/48419/219302/</link>
+      <description><![CDATA[<p>測試內文</p>]]></description>
+      <pubDate>Fri, 11 Dec 2026 10:31:44 GMT</pubDate>
+    </item>
+  </channel>
+</rss>"""
+        default_posts = parse_posts_from_rss(rss_xml)
+        self.assertEqual(default_posts[0].published_at, "2026-12-11 18:31:44 (UTC+8)")
+
+        override_posts = parse_posts_from_rss(rss_xml, pubdate_tz_offset_hours=8)
+        self.assertEqual(override_posts[0].published_at, "2026-12-11 10:31:44 (UTC+8)")
+        self.assertEqual(
+            default_posts[0].creation_time - override_posts[0].creation_time,
+            8 * 3600,
+        )
+
     def test_html_to_plain_text_strips_invisible_chars_and_tags(self) -> None:
         cleaned = html_to_plain_text("早安\u200b高雄<br>\U000e0020歡迎參加<br><img src='x.jpg'>")
         self.assertEqual(cleaned, "早安高雄\n歡迎參加")
@@ -527,6 +549,35 @@ class TestMainPipeline(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 load_feeds_from_file(bad_type_path)
+
+            tz_path = Path(tmpdir) / "tz_feeds.json"
+            tz_path.write_text(
+                json.dumps([
+                    {
+                        "name": "[#職安署新聞稿]",
+                        "rss_url": "https://www.osha.gov.tw/48110/48417/48419/RssList",
+                        "pubdate_tz_offset_hours": 8,
+                    }
+                ], ensure_ascii=False),
+                encoding="utf-8",
+            )
+            tz_feeds = load_feeds_from_file(tz_path)
+            self.assertEqual(tz_feeds[0].pubdate_tz_offset_hours, 8)
+            built = build_fetcher(
+                tz_feeds[0],
+                timeout_seconds=10.0,
+                session=MagicMock(spec=requests.Session),
+            )
+            self.assertIsInstance(built, FacebookRssFetcher)
+            self.assertEqual(built.pubdate_tz_offset_hours, 8)
+
+            bad_tz_path = Path(tmpdir) / "bad_tz.json"
+            bad_tz_path.write_text(
+                json.dumps([{"name": "[#BadTZ]", "rss_url": "https://a.test", "pubdate_tz_offset_hours": True}]),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                load_feeds_from_file(bad_tz_path)
 
     def test_run_feeds_once_isolates_failures_skips_disabled_and_routes_chat_id(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

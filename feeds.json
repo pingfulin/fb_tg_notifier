@@ -46,11 +46,13 @@
   {
     "name": "[#職安署新聞稿]",
     "rss_url": "https://www.osha.gov.tw/48110/48417/48419/RssList",
+    "pubdate_tz_offset_hours": 8,
     "enabled": true
   },
   {
     "name": "[#勞動部新聞稿]",
     "rss_url": "https://www.mol.gov.tw/1607/1632/1633/RssList",
+    "pubdate_tz_offset_hours": 8,
     "enabled": true
   }
 ]

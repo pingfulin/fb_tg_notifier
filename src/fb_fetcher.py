@@ -96,7 +96,10 @@ def html_to_plain_text(raw_html: str) -> str:
     return parser.get_text()
 
 
-def _parse_pub_date(pub_date: str | None) -> tuple[int | None, str | None]:
+def _parse_pub_date(
+    pub_date: str | None,
+    pubdate_tz_offset_hours: int | None = None,
+) -> tuple[int | None, str | None]:
     if not pub_date or not pub_date.strip():
         return None, None
     raw = pub_date.strip()
@@ -109,13 +112,19 @@ def _parse_pub_date(pub_date: str | None) -> tuple[int | None, str | None]:
         except ValueError:
             return None, raw
 
-    if dt.tzinfo is None:
+    if pubdate_tz_offset_hours is not None:
+        # Upstream feeds such as MOL/OSHA mislabel local wall-clock time as GMT.
+        dt = dt.replace(tzinfo=timezone(timedelta(hours=pubdate_tz_offset_hours)))
+    elif dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     taipei_dt = dt.astimezone(_TAIPEI_TZ)
     return int(dt.timestamp()), taipei_dt.strftime("%Y-%m-%d %H:%M:%S (UTC+8)")
 
 
-def parse_posts_from_rss(xml_bytes: bytes | str) -> list[FacebookPost]:
+def parse_posts_from_rss(
+    xml_bytes: bytes | str,
+    pubdate_tz_offset_hours: int | None = None,
+) -> list[FacebookPost]:
     """Parse FacebookPost items from an RSS 2.0 XML payload."""
     try:
         root = (
@@ -146,7 +155,10 @@ def parse_posts_from_rss(xml_bytes: bytes | str) -> list[FacebookPost]:
             if title and not title.lower().startswith("photos from "):
                 text = html_to_plain_text(title)
 
-        creation_time, published_at = _parse_pub_date(item.findtext("pubDate"))
+        creation_time, published_at = _parse_pub_date(
+            item.findtext("pubDate"),
+            pubdate_tz_offset_hours=pubdate_tz_offset_hours,
+        )
         seen_ids.add(post_id)
         posts.append(
             FacebookPost(
@@ -226,6 +238,7 @@ class FacebookRssFetcher:
         session: requests.Session | None = None,
         max_retries: int = 3,
         retry_delay_seconds: float = 2.0,
+        pubdate_tz_offset_hours: int | None = None,
     ) -> None:
         if not rss_url or not rss_url.strip():
             raise ValueError("FB_RSS_URL must be non-empty.")
@@ -233,11 +246,14 @@ class FacebookRssFetcher:
             raise ValueError("timeout_seconds must be positive.")
         if max_retries < 1:
             raise ValueError("max_retries must be at least 1.")
+        if pubdate_tz_offset_hours is not None and not (-23 <= pubdate_tz_offset_hours <= 23):
+            raise ValueError("pubdate_tz_offset_hours must be between -23 and 23.")
 
         self.rss_url = rss_url.strip()
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
         self.retry_delay_seconds = retry_delay_seconds
+        self.pubdate_tz_offset_hours = pubdate_tz_offset_hours
         self._session = session or requests.Session()
 
     def fetch_latest_posts(self) -> list[FacebookPost]:
@@ -250,7 +266,10 @@ class FacebookRssFetcher:
             max_retries=self.max_retries,
             retry_delay_seconds=self.retry_delay_seconds,
         )
-        posts = parse_posts_from_rss(response.content)
+        posts = parse_posts_from_rss(
+            response.content,
+            pubdate_tz_offset_hours=self.pubdate_tz_offset_hours,
+        )
         logger.info("Fetched %d post(s) from RSS %s", len(posts), self.rss_url)
         return posts
 
