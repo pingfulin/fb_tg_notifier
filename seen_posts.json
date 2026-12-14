@@ -1748,6 +1748,18 @@
       "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=B9104300486FA82C",
       "published_at": "2026-12-14 10:08:00 (UTC+8)",
       "feed": "[#勞工局首頁]"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=52820A9057C84986": {
+      "seen_at": "2026-12-14T09:40:45.932841+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=52820A9057C84986",
+      "published_at": "2026-12-14 16:57:00 (UTC+8)",
+      "feed": "[#博訓中心首頁]"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/102653/": {
+      "seen_at": "2026-12-14T09:41:04.821719+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102653/",
+      "published_at": "2026-12-14 16:57:01 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
     }
   }
 }
