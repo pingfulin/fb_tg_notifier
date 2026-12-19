@@ -1,37 +1,4 @@
 {
   "version": 1,
-  "feeds": {
-    "[#博訓中心首頁]": {
-      "url": "https://poai.kcg.gov.tw/News.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC",
-      "consecutive_failures": 1,
-      "alerted": false,
-      "last_alert_at": null,
-      "last_error": "Failed to request KCG page https://poai.kcg.gov.tw/News.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC: HTTPSConnectionPool(host='poai.kcg.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC (Caused by ConnectTimeoutError(<HTTPSConnection(host='poai.kcg.gov.tw', port=443) at 0x7f73c5386690>, 'Connection to poai.kcg.gov.tw timed out. (connect timeout=30.0)'))",
-      "last_failure_at": 1797706044.0193634
-    },
-    "[#勞工局首頁]": {
-      "url": "https://labor.kcg.gov.tw/News.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237",
-      "consecutive_failures": 1,
-      "alerted": false,
-      "last_alert_at": null,
-      "last_error": "Failed to request KCG page https://labor.kcg.gov.tw/News.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237: HTTPSConnectionPool(host='labor.kcg.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237 (Caused by ConnectTimeoutError(<HTTPSConnection(host='labor.kcg.gov.tw', port=443) at 0x7f73c5370d10>, 'Connection to labor.kcg.gov.tw timed out. (connect timeout=30.0)'))",
-      "last_failure_at": 1797706044.0193634
-    },
-    "[#訓就中心首頁]": {
-      "url": "https://ktec.kcg.gov.tw/News.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2",
-      "consecutive_failures": 1,
-      "alerted": false,
-      "last_alert_at": null,
-      "last_error": "Failed to request KCG page https://ktec.kcg.gov.tw/News.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2: HTTPSConnectionPool(host='ktec.kcg.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ktec.kcg.gov.tw', port=443) at 0x7f73c53865d0>, 'Connection to ktec.kcg.gov.tw timed out. (connect timeout=30.0)'))",
-      "last_failure_at": 1797706044.0193634
-    },
-    "[#勞檢處首頁]": {
-      "url": "https://klsio.kcg.gov.tw/News.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954",
-      "consecutive_failures": 1,
-      "alerted": false,
-      "last_alert_at": null,
-      "last_error": "Failed to request KCG page https://klsio.kcg.gov.tw/News.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954: HTTPSConnectionPool(host='klsio.kcg.gov.tw', port=443): Max retries exceeded with url: /News.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954 (Caused by ConnectTimeoutError(<HTTPSConnection(host='klsio.kcg.gov.tw', port=443) at 0x7f73c5371050>, 'Connection to klsio.kcg.gov.tw timed out. (connect timeout=30.0)'))",
-      "last_failure_at": 1797706044.0193634
-    }
-  }
+  "feeds": {}
 }
