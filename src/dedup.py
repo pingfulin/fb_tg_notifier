@@ -183,6 +183,16 @@ class SeenPostsStore:
         key = normalize_post_key(post_id=post_id, post_url=post_url)
         return key in self._seen
 
+    def get_record(
+        self,
+        post_id: str | None = None,
+        post_url: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Return the stored metadata dictionary for a post key, if present."""
+        key = normalize_post_key(post_id=post_id, post_url=post_url)
+        record = self._seen.get(key)
+        return dict(record) if record is not None else None
+
     def filter_unseen(
         self,
         posts: Iterable[T],

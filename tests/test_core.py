@@ -720,6 +720,73 @@ class TestMainPipeline(unittest.TestCase):
             self.assertTrue(reloaded.is_seen(post_id="fresh_1"))
             self.assertTrue(reloaded.is_seen(post_id="no_time"))
 
+    def test_run_once_notify_on_update_sends_when_published_at_is_newer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            store = SeenPostsStore(Path(tmpdir) / "seen_posts.json")
+            url = "https://poai.kcg.gov.tw/News_Content.aspx?n=1&sms=2&s=JOB1"
+            store.mark_seen(
+                post_id=url,
+                post_url=url,
+                metadata={"published_at": "2026-12-08 09:49:00 (UTC+8)", "feed": "[#博訓中心首頁]"},
+            )
+            store.save()
+
+            now_ts = 1_797_585_000  # 2026-12-18 afternoon
+            fetcher = MagicMock()
+            fetcher.fetch_latest_posts.return_value = [
+                FacebookPost(
+                    post_id=url,
+                    url=url,
+                    text="身障職缺（已更新）",
+                    creation_time=now_ts - 600,
+                    published_at="2026-12-18 15:45:00 (UTC+8)",
+                )
+            ]
+            notifier = MagicMock()
+            notifier.send_post_notification.return_value = {"ok": True}
+
+            # Default (notify_on_update=False) skips already-seen URL.
+            self.assertEqual(
+                run_once(
+                    fetcher=fetcher,
+                    store=store,
+                    notifier=notifier,
+                    page_name="[#博訓中心首頁]",
+                    now_ts=now_ts,
+                    notify_on_update=False,
+                ),
+                0,
+            )
+            # With notify_on_update=True, newer timestamp triggers notification and updates stored record.
+            self.assertEqual(
+                run_once(
+                    fetcher=fetcher,
+                    store=store,
+                    notifier=notifier,
+                    page_name="[#博訓中心首頁]",
+                    now_ts=now_ts,
+                    notify_on_update=True,
+                ),
+                1,
+            )
+            notifier.send_post_notification.assert_called_once()
+            self.assertEqual(
+                store.get_record(post_id=url, post_url=url)["published_at"],
+                "2026-12-18 15:45:00 (UTC+8)",
+            )
+            # Re-running with the same updated timestamp does not resend.
+            self.assertEqual(
+                run_once(
+                    fetcher=fetcher,
+                    store=store,
+                    notifier=notifier,
+                    page_name="[#博訓中心首頁]",
+                    now_ts=now_ts,
+                    notify_on_update=True,
+                ),
+                0,
+            )
+
 
 @unittest.skipUnless(HAS_REQUESTS, "requests is not installed in the current environment")
 class TestAlertStateAndNotifications(unittest.TestCase):

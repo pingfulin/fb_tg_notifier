@@ -5,12 +5,14 @@ from __future__ import annotations
 import argparse
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
 import time
+from typing import Any
 
 from dotenv import load_dotenv
 import requests
@@ -43,6 +45,40 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_FEEDS_FILENAME = "feeds.json"
 DEFAULT_MAX_POST_AGE_DAYS = 3.0
 SECONDS_PER_DAY = 86400
+_TAIPEI_TZ = timezone(timedelta(hours=8))
+
+
+def _parse_recorded_time(value: str) -> tuple[int | None, bool]:
+    """Parse a stored published_at string into (epoch_seconds, is_date_only)."""
+    raw = value.strip()
+    if raw.endswith(" (UTC+8)"):
+        raw = raw[: -len(" (UTC+8)")].strip()
+    for fmt, date_only in (("%Y-%m-%d %H:%M:%S", False), ("%Y-%m-%d", True)):
+        try:
+            dt = datetime.strptime(raw, fmt).replace(tzinfo=_TAIPEI_TZ)
+            return int(dt.timestamp()), date_only
+        except ValueError:
+            continue
+    return None, False
+
+
+def _is_updated_post(
+    published_at: str | None,
+    existing_record: dict[str, Any] | None,
+) -> bool:
+    """Return True when a seen post now has a strictly newer published_at timestamp."""
+    if not existing_record or not published_at or not published_at.strip():
+        return False
+    old_pub = existing_record.get("published_at")
+    if not isinstance(old_pub, str) or not old_pub.strip():
+        return False
+    new_ts, new_date_only = _parse_recorded_time(published_at)
+    old_ts, old_date_only = _parse_recorded_time(old_pub)
+    if new_ts is None or old_ts is None:
+        return False
+    if new_date_only or old_date_only:
+        return published_at.strip()[:10] > old_pub.strip()[:10]
+    return new_ts > old_ts
 
 
 def is_post_expired(
@@ -70,6 +106,7 @@ class FeedSource:
     chat_id: str | None = None
     source_type: str = "rss"
     pubdate_tz_offset_hours: int | None = None
+    notify_on_update: bool = False
 
 
 def load_feeds_from_file(path: Path) -> list[FeedSource]:
@@ -127,6 +164,12 @@ def load_feeds_from_file(path: Path) -> list[FeedSource]:
                 )
             pubdate_tz_offset_hours = raw_offset
 
+        raw_notify_on_update = entry.get("notify_on_update", False)
+        if not isinstance(raw_notify_on_update, bool):
+            raise ValueError(
+                f"Feed entry #{index + 1} in {path} has non-boolean 'notify_on_update' value."
+            )
+
         feeds.append(
             FeedSource(
                 name=name,
@@ -135,6 +178,7 @@ def load_feeds_from_file(path: Path) -> list[FeedSource]:
                 chat_id=chat_id,
                 source_type=source_type,
                 pubdate_tz_offset_hours=pubdate_tz_offset_hours,
+                notify_on_update=raw_notify_on_update,
             )
         )
 
@@ -260,10 +304,23 @@ def run_once(
     now_ts: float | None = None,
     dry_run: bool = False,
     seed_only: bool = False,
+    notify_on_update: bool = False,
 ) -> int:
-    """Fetch latest posts, excerpt unseen ones, and send Telegram notifications."""
+    """Fetch latest posts, excerpt unseen (or updated) ones, and send Telegram notifications."""
     posts = fetcher.fetch_latest_posts()
-    unseen_posts = store.filter_unseen(posts, lambda p: (p.post_id, p.url))
+    if notify_on_update:
+        unseen_posts = []
+        batch_keys: set[str] = set()
+        for post in posts:
+            key = post.post_id or post.url
+            if not key or key in batch_keys:
+                continue
+            existing = store.get_record(post_id=post.post_id, post_url=post.url)
+            if existing is None or _is_updated_post(post.published_at, existing):
+                batch_keys.add(key)
+                unseen_posts.append(post)
+    else:
+        unseen_posts = store.filter_unseen(posts, lambda p: (p.post_id, p.url))
 
     if not unseen_posts:
         logger.info("[%s] No new posts found.", page_name)
@@ -474,6 +531,7 @@ def run_feeds_once(
                     now_ts=now_ts,
                     dry_run=dry_run,
                     seed_only=seed_only,
+                    notify_on_update=feed.notify_on_update,
                 )
                 total_processed += count
                 outcomes.append(FeedOutcome(name=feed.name, url=feed.rss_url))

@@ -23,6 +23,7 @@
     "name": "[#博訓中心首頁]",
     "type": "kcg_html",
     "url": "https://poai.kcg.gov.tw/News.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC",
+    "notify_on_update": true,
     "enabled": true
   },
   {
