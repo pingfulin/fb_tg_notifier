@@ -44,8 +44,34 @@ jobs:
 
       - name: Restore state files from state branch
         run: |
-          if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
-            git fetch --depth=1 origin state:refs/remotes/origin/state
+          rc=0
+          for attempt in 1 2 3; do
+            set +e
+            git ls-remote --exit-code --heads origin state >/dev/null
+            rc=$?
+            set -e
+            if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
+              break
+            fi
+            echo "git ls-remote failed with exit code $rc (attempt $attempt/3); retrying..."
+            sleep $((attempt * 2))
+          done
+
+          if [ "$rc" -eq 0 ]; then
+            fetched=false
+            for attempt in 1 2 3; do
+              if git fetch --depth=1 origin state:refs/remotes/origin/state; then
+                fetched=true
+                break
+              fi
+              echo "git fetch origin state failed (attempt $attempt/3); retrying..."
+              sleep $((attempt * 2))
+            done
+            if [ "$fetched" != "true" ]; then
+              echo "Failed to fetch origin/state; aborting to avoid duplicate notifications."
+              exit 1
+            fi
+
             for state_file in seen_posts.json alert_state.json; do
               if git cat-file -e "origin/state:${state_file}" 2>/dev/null; then
                 git show "origin/state:${state_file}" > "${state_file}"
@@ -54,8 +80,11 @@ jobs:
                 echo "origin/state exists without ${state_file}; starting fresh."
               fi
             done
-          else
+          elif [ "$rc" -eq 2 ]; then
             echo "No origin/state branch yet; starting fresh."
+          else
+            echo "git ls-remote failed with exit code $rc; aborting to avoid duplicate notifications."
+            exit "$rc"
           fi
 
       - name: Run RSS notifier
@@ -108,12 +137,40 @@ jobs:
             exit 0
           fi
 
-          if git ls-remote --exit-code --heads origin state >/dev/null 2>&1; then
-            git fetch --depth=1 origin state:refs/remotes/origin/state
+          rc=0
+          for attempt in 1 2 3; do
+            set +e
+            git ls-remote --exit-code --heads origin state >/dev/null
+            rc=$?
+            set -e
+            if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
+              break
+            fi
+            echo "git ls-remote failed with exit code $rc (attempt $attempt/3); retrying..."
+            sleep $((attempt * 2))
+          done
+
+          if [ "$rc" -eq 0 ]; then
+            fetched=false
+            for attempt in 1 2 3; do
+              if git fetch --depth=1 origin state:refs/remotes/origin/state; then
+                fetched=true
+                break
+              fi
+              echo "git fetch origin state failed (attempt $attempt/3); retrying..."
+              sleep $((attempt * 2))
+            done
+            if [ "$fetched" != "true" ]; then
+              echo "Failed to fetch origin/state during persist; aborting."
+              exit 1
+            fi
             git checkout -B state origin/state
-          else
+          elif [ "$rc" -eq 2 ]; then
             git checkout --orphan state
             git rm -rf --quiet . || true
+          else
+            echo "git ls-remote failed with exit code $rc during persist; aborting."
+            exit "$rc"
           fi
 
           for state_file in seen_posts.json alert_state.json; do
@@ -128,7 +185,19 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "chore: update notifier state"
-            git push origin HEAD:refs/heads/state
+            pushed=false
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/state; then
+                pushed=true
+                break
+              fi
+              echo "git push state failed (attempt $attempt/3); retrying..."
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Failed to push state branch after 3 attempts."
+              exit 1
+            fi
           else
             echo "State files unchanged; skipping push."
           fi
