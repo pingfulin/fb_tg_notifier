@@ -59,6 +59,6 @@
   {
     "name": "[#勞教中心首頁]",
     "rss_url": "https://recreation.kcg.gov.tw/rss/feed",
-    "enabled": true
+    "enabled": false
   }
 ]
