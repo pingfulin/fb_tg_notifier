@@ -3,11 +3,11 @@
   "feeds": {
     "[#勞教中心首頁]": {
       "url": "https://recreation.kcg.gov.tw/rss/feed",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "alerted": true,
       "last_alert_at": 1797907365.6276686,
-      "last_error": "Failed to request RSS https://recreation.kcg.gov.tw/rss/feed: HTTPSConnectionPool(host='recreation.kcg.gov.tw', port=443): Max retries exceeded with url: /rss/feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='recreation.kcg.gov.tw', port=443) at 0x7fe2a7420650>, 'Connection to recreation.kcg.gov.tw timed out. (connect timeout=30.0)'))",
-      "last_failure_at": 1797908885.691489
+      "last_error": "Failed to request RSS https://recreation.kcg.gov.tw/rss/feed: HTTPSConnectionPool(host='recreation.kcg.gov.tw', port=443): Max retries exceeded with url: /rss/feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='recreation.kcg.gov.tw', port=443) at 0x7fed35ff8590>, 'Connection to recreation.kcg.gov.tw timed out. (connect timeout=30.0)'))",
+      "last_failure_at": 1797911006.902462
     }
   }
 }
