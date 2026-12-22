@@ -1329,6 +1329,18 @@
       "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=AED207796109BE66",
       "published_at": "2026-12-22 11:50:00 (UTC+8)",
       "feed": "[#勞工局首頁]"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/221497/": {
+      "seen_at": "2026-12-22T06:41:27.266330+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/221497/",
+      "published_at": "2026-12-22 14:05:40 (UTC+8)",
+      "feed": "[#職安署新聞稿]"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/102772/": {
+      "seen_at": "2026-12-22T06:41:29.196109+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102772/",
+      "published_at": "2026-12-22 13:50:08 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
     }
   }
 }
