@@ -1401,6 +1401,18 @@
       "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=87CBD829B87F38CE",
       "published_at": "2026-12-27 12:22:00 (UTC+8)",
       "feed": "[#訓就中心首頁]"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/221724/": {
+      "seen_at": "2026-12-28T07:41:10.639782+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/221724/",
+      "published_at": "2026-12-28 15:22:55 (UTC+8)",
+      "feed": "[#職安署新聞稿]"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/102904/": {
+      "seen_at": "2026-12-28T07:41:12.342573+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102904/",
+      "published_at": "2026-12-28 15:15:19 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
     }
   }
 }
