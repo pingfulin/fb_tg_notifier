@@ -29,12 +29,6 @@
       "feed": "[#博訓中心首頁]",
       "skipped": "too_old"
     },
-    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F": {
-      "seen_at": "2026-12-18T19:41:22.762241+00:00",
-      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F",
-      "published_at": "2026-12-18 15:45:00 (UTC+8)",
-      "feed": "[#博訓中心首頁]"
-    },
     "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=81BD3C828BCAF1C6": {
       "seen_at": "2026-12-18T19:41:23.124273+00:00",
       "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=81BD3C828BCAF1C6",
@@ -1425,6 +1419,18 @@
       "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=1B232AD102D09BE9",
       "published_at": "2026-12-28 17:32:00 (UTC+8)",
       "feed": "[#勞工局首頁]"
+    },
+    "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F": {
+      "seen_at": "2026-12-29T06:40:44.025612+00:00",
+      "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=B2CE6F5F56163B6F",
+      "published_at": "2026-12-29 14:29:00 (UTC+8)",
+      "feed": "[#博訓中心首頁]"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/102935/": {
+      "seen_at": "2026-12-29T06:41:23.670401+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/102935/",
+      "published_at": "2026-12-29 13:50:54 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
     }
   }
 }
