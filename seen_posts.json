@@ -1449,6 +1449,12 @@
       "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=3DBECFB4214F46FB",
       "published_at": "2026-12-30 11:13:00 (UTC+8)",
       "feed": "[#勞工局首頁]"
+    },
+    "https://www.mol.gov.tw/1607/1632/1633/103000/": {
+      "seen_at": "2026-12-31T02:16:32.709527+00:00",
+      "url": "https://www.mol.gov.tw/1607/1632/1633/103000/",
+      "published_at": "2026-12-31 10:00:19 (UTC+8)",
+      "feed": "[#勞動部新聞稿]"
     }
   }
 }
