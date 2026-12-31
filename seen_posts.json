@@ -1473,6 +1473,30 @@
       "url": "https://poai.kcg.gov.tw/News_Content.aspx?n=E15CBB06B5D35A0E&sms=4C5C7F6E63555BFC&s=0CD0A52606CAA661",
       "published_at": "2026-12-31 12:02:00 (UTC+8)",
       "feed": "[#博訓中心首頁]"
+    },
+    "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=9F764D7837ABB95B": {
+      "seen_at": "2026-12-31T06:40:54.170771+00:00",
+      "url": "https://labor.kcg.gov.tw/News_Content.aspx?n=303E612DC95002EB&sms=5D5071CD4F7DE237&s=9F764D7837ABB95B",
+      "published_at": "2026-12-31 14:33:00 (UTC+8)",
+      "feed": "[#勞工局首頁]"
+    },
+    "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=A6A969FF30CBF65C": {
+      "seen_at": "2026-12-31T06:41:03.734453+00:00",
+      "url": "https://ktec.kcg.gov.tw/News_Content.aspx?n=375B9007450F0834&sms=6019AE33FC9987A2&s=A6A969FF30CBF65C",
+      "published_at": "2026-12-31 14:00:00 (UTC+8)",
+      "feed": "[#訓就中心首頁]"
+    },
+    "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=E0C8F0CE17770B84": {
+      "seen_at": "2026-12-31T06:41:06.540232+00:00",
+      "url": "https://klsio.kcg.gov.tw/News_Content.aspx?n=7B91C814170C41B2&sms=1F20EE75771F2954&s=E0C8F0CE17770B84",
+      "published_at": "2026-12-31 14:06:00 (UTC+8)",
+      "feed": "[#勞檢處首頁]"
+    },
+    "https://www.osha.gov.tw/48110/48417/48419/221851/": {
+      "seen_at": "2026-12-31T06:41:08.995074+00:00",
+      "url": "https://www.osha.gov.tw/48110/48417/48419/221851/",
+      "published_at": "2026-12-31 14:22:45 (UTC+8)",
+      "feed": "[#職安署新聞稿]"
     }
   }
 }
